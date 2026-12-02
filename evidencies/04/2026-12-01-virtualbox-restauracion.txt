@@ -1,0 +1,75 @@
+VirtualBox 7.0.20 · ensayo de recuperación de un archivo en SRV-DC-RECUP.
+El nombre de equipo del invitado es SRV-DC. El hipervisor distingue la VM de ensayo.
+La copia de ensayo tiene un VDI de sistema y otro de respaldo independientes.
+El servidor original siguió conectado a lan-iso. El clon arrancó con todas sus interfaces de red deshabilitadas.
+
+name="SRV-DC-RECUP"
+VMState="poweroff"
+"SATA-0-0"="/home/batoi/VirtualBox-ThinkLab/SRV-DC-RECUP/SRV-DC-RECUP.vdi"
+"SATA-4-0"="/home/batoi/VirtualBox-ThinkLab/SRV-DC-RECUP/SRV-DC-RECUP-disk1.vdi"
+nic1="none"
+nic2="none"
+nic3="none"
+nic4="none"
+nic5="none"
+nic6="none"
+nic7="none"
+nic8="none"
+
+2026-12-01T13:51:24.5291592+01:00
+ActivePhysicalAdapters=0
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Backup time: 01/12/2026 13:13
+Backup target: Fixed Disk labeled W:
+Version identifier: 12/01/2026-12:13
+Can recover: Volume(s), File(s), Application(s), Bare Metal Recovery, System State
+
+Snapshot ID: {8d9f0f92-3198-4d35-beae-36fb09601bf1}
+BeforeRestoreFileExists=False
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+You have chosen to recover the file(s) C:\PruebaRecuperacion\testigo.txt from the
+
+backup created on 01/12/2026 13:13 to C:\Restaurado.
+Preparing to recover files...
+
+Successfully recovered C:\PruebaRecuperacion\testigo.txt to C:\Restaurado\.
+The recovery operation completed.
+Summary of the recovery operation:
+--------------------
+
+Recovery of C:\PruebaRecuperacion\testigo.txt to C:\Restaurado\ successfully compl
+eted.
+Total bytes recovered: 65 bytes
+Total files recovered: 1
+Total files failed: 0
+
+Log of files successfully recovered:
+C:\WINDOWS\Logs\WindowsServerBackup\FileRestore-01-12-2026_12-51-55.log
+
+FullName : C:\Restaurado\testigo.txt
+Length   : 65
+
+ExpectedSHA256=BCFDD74A5C438E721E4A1FCDC6B20FF0576E2CF642C99CEB1448BB928E2B4E24
+RestoredSHA256=BCFDD74A5C438E721E4A1FCDC6B20FF0576E2CF642C99CEB1448BB928E2B4E24
+OriginalSDDL=O:BAG:DUD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)
+RestoredSDDL=O:BAG:DUD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)
+HashMatches=True
+LengthMatches=True
+AclMatches=True
+RestoreSeconds=11.6
+
+Estado final en VirtualBox tras apagar el clon:
+VMState="poweroff"
+nic1="none"
+nic2="none"
+nic3="none"
+nic4="none"
+nic5="none"
+nic6="none"
+nic7="none"
+nic8="none"

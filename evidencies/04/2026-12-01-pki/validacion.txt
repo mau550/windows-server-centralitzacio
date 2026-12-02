@@ -1,0 +1,56 @@
+Verificación criptográfica de la PKI de laboratorio ISO29
+Verificación: 2026-12-02T11:12:32+01:00
+Origen: CA-ISO29, C:\Users\VBoxLocal\iso29-pki. Archivos recuperados del VDI en solo lectura.
+Fecha de validación de los artefactos: 2026-12-01T14:33:00+01:00, después de la emisión y la revocación.
+
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+97372eee8ceda8e9b0ef0700819fa2ee17d6d862401fee5cee38668c17853272  raiz.cer
+7bf5d8fcf073cc3fb9424bfda690f0dbf67ce0517c5a6fff75257877b508d4ed  servidor.cer
+aadb649da32cfcc75b285d053a11325a8a066912341b8774df97d6963ab0fc1e  antes.crl
+4ca65a7bc1ae652c7beca0b2fdaa73edb0f6f9724cc562f33c67f005e3057a55  despues.crl
+
+$ openssl x509 -in servidor.cer -noout -subject -issuer -serial -dates -ext subjectAltName,extendedKeyUsage
+subject=CN = servicio-pki.iso29.lan
+issuer=CN = ISO29-LAB-ROOT
+serial=5200000002C814A5E941A291B7000000000002
+notBefore=Dec  1 13:21:44 2026 GMT
+notAfter=Dec  1 13:31:44 2027 GMT
+X509v3 Extended Key Usage:
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name:
+    DNS:servicio-pki.iso29.lan
+
+$ openssl x509 -inform DER -in raiz.cer -out raiz.pem
+
+$ openssl crl -inform DER -in antes.crl -out antes.pem
+$ openssl crl -in antes.pem -CAfile raiz.pem -verify -noout -crlnumber -lastupdate -nextupdate
+verify OK
+crlNumber=0x02
+lastUpdate=Dec  1 13:22:56 2026 GMT
+nextUpdate=Dec  9 01:42:56 2026 GMT
+
+$ openssl crl -inform DER -in despues.crl -out despues.pem
+$ openssl crl -in despues.pem -CAfile raiz.pem -verify -noout -crlnumber -lastupdate -nextupdate
+verify OK
+crlNumber=0x03
+lastUpdate=Dec  1 13:22:56 2026 GMT
+nextUpdate=Dec  9 01:42:56 2026 GMT
+
+$ openssl verify -attime 1796131980 -CAfile raiz.pem -purpose sslserver -verify_hostname servicio-pki.iso29.lan -crl_check -CRLfile antes.pem servidor.cer
+servidor.cer: OK
+Código de salida: 0
+
+$ openssl verify -attime 1796131980 -CAfile raiz.pem -purpose sslserver -verify_hostname servicio-pki.iso29.lan -crl_check -CRLfile despues.pem servidor.cer
+CN = servicio-pki.iso29.lan
+error 23 at 0 depth lookup: certificate revoked
+error servidor.cer: verification failed
+Código de salida: 2
+
+Entrada de revocación de la CRL posterior
+Revoked Certificates:
+    Serial Number: 5200000002C814A5E941A291B7000000000002
+        Revocation Date: Dec  1 13:32:56 2026 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code:
+                Cessation Of Operation
+    Signature Algorithm: sha256WithRSAEncryption

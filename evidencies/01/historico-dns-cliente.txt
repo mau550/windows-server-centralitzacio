@@ -1,0 +1,30 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/cli-win11/salidas/02-red.txt
+Alcance: Resolución interna A y SRV y conexión LDAP. Se omiten MAC y salto externo.
+
+# cli-win11 · configuración de red (IP fija en lan-iso, DNS del dominio) — 2026-11-22T22:46:20
+
+[Extracto de líneas 123 a 137]
+PS C:\> Resolve-DnsName srv-dc.iso29.lan | Format-Table Name,Type,IPAddress -AutoSize
+
+Name             Type IPAddress
+----             ---- ---------
+srv-dc.iso29.lan    A 192.168.29.13
+
+
+
+
+PS C:\> Resolve-DnsName _ldap._tcp.dc._msdcs.iso29.lan -Type SRV | Format-Table Name,NameTarget,Port -AutoSize
+
+Name                           NameTarget       Port
+----                           ----------       ----
+_ldap._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan  389
+srv-dc.iso29.lan
+
+[Extracto de líneas 152 a 157]
+PS C:\> Test-NetConnection 192.168.29.13 -Port 389 | Select-Object ComputerName,RemotePort,TcpTestSucceeded | Format-List
+
+
+ComputerName     : 192.168.29.13
+RemotePort       : 389
+TcpTestSucceeded : True

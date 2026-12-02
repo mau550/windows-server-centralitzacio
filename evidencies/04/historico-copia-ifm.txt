@@ -1,0 +1,17 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/srv-dc/salidas/05-copia-automatica-ad-al-nas.txt
+Alcance: Salida histórica de copia IFM. No contiene archivos de respaldo ni acredita una restauración.
+
+# srv-dc · copia automática de Active Directory al NAS — 2026-11-22T20:31:15+01:00
+
+[Extracto de líneas 69 a 74]
+PS> Start-ScheduledTask Copia AD al NAS
+
+
+LastRunTime    : 22/11/2026 20:33:17
+LastTaskResult : 0
+NextRunTime    : 23/11/2026 2:30:00
+
+[Extracto de líneas 79 a 80]
+PS> Select-String OK: C:\ProgramData\copias\ultima-copia.log
+OK: srv-dc-ad-20261122-2033.zip (4.7 MB) subida a c-srvdc@nas-truenas

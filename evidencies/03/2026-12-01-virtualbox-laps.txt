@@ -1,0 +1,88 @@
+VirtualBox 7.0.20 · CLI-WIN11-02 · Windows LAPS con copia cifrada en AD.
+Cuenta administrada: AdminSoporte. Grupo de recuperación delegado: GG-LAPS-Recuperacion.
+La cuenta delegada descifró la copia y la cuenta de SAT no recibió una credencial.
+Reset-LapsPassword cambió la marca de 13:47:45 a 13:57:57 en ambos DC.
+10018 confirma la escritura en AD y 10020 la actualización de la cuenta local.
+
+2026-12-01T13:49:15.4205738+01:00
+iso29\isotestlaps
+
+ComputerName        : CLI-WIN11-02
+Account             : AdminSoporte
+PasswordUpdateTime  : 01/12/2026 13:47:45
+ExpirationTimestamp : 15/12/2026 13:47:45
+DecryptionStatus    : Success
+Source              : EncryptedPassword
+
+2026-12-01T13:49:14.7699819+01:00
+iso29\nvidal
+RetrieveAccess=NoResult
+
+2026-12-01T14:00:12.6420295+01:00
+iso29\isotestlaps
+DirectoryServer=srv-dc.iso29.lan
+
+ComputerName        : CLI-WIN11-02
+Account             : AdminSoporte
+PasswordUpdateTime  : 01/12/2026 13:57:57
+ExpirationTimestamp : 15/12/2026 13:57:57
+DecryptionStatus    : Success
+Source              : EncryptedPassword
+
+DirectoryServer=dc02.iso29.lan
+
+ComputerName        : CLI-WIN11-02
+Account             : AdminSoporte
+PasswordUpdateTime  : 01/12/2026 13:57:57
+ExpirationTimestamp : 15/12/2026 13:57:57
+DecryptionStatus    : Success
+Source              : EncryptedPassword
+
+2026-12-01T14:00:11.7801594+01:00
+
+TimeCreated : 01/12/2026 13:57:57
+Id          : 10020
+Message     : LAPS actualizó correctamente la cuenta de administrador local con la nueva contraseña.
+
+               Nombre de cuenta: AdminSoporte
+               RID de la cuenta: 0x3E9
+
+               Consulte https://go.microsoft.com/fwlink/?linkid=2220550 para obtener más información.
+
+TimeCreated : 01/12/2026 13:57:57
+Id          : 10018
+Message     : LAPS se actualizó correctamente Active Directory con la nueva contraseña.
+
+               Consulte https://go.microsoft.com/fwlink/?linkid=2220550 para obtener más información.
+
+TimeCreated : 01/12/2026 13:47:45
+Id          : 10020
+Message     : LAPS actualizó correctamente la cuenta de administrador local con la nueva contraseña.
+
+               Nombre de cuenta: AdminSoporte
+               RID de la cuenta: 0x3E9
+
+               Consulte https://go.microsoft.com/fwlink/?linkid=2220550 para obtener más información.
+
+TimeCreated : 01/12/2026 13:47:45
+Id          : 10018
+Message     : LAPS se actualizó correctamente Active Directory con la nueva contraseña.
+
+               Consulte https://go.microsoft.com/fwlink/?linkid=2220550 para obtener más información.
+
+Comprobación de inicio de sesión local con la credencial recuperada:
+2026-12-01T14:02:09.3197985+01:00
+iso29\isotestlaps
+RecoveredAccountIdentity=CLI-WIN11-02\AdminSoporte
+LocalInteractiveLogon=True
+
+Comprobación directa del grupo Administradores local:
+2026-12-01T14:04:18.5529412+01:00
+ManagedAccount=AdminSoporte
+Enabled=True
+MemberOfLocalAdministrators=True
+
+Permiso temporal para ampliar el esquema:
+TemporarySchemaMembership=True
+LastTaskResult : 0
+FinalSchemaMembership=False

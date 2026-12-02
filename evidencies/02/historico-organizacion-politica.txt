@@ -1,0 +1,43 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/srv-dc/salidas/03-ou-usuarios-grupos-gpo.txt
+Alcance: OU, política previa y corrección de nombres ficticios. Se omiten administradores y exportaciones completas.
+
+# srv-dc · unidades organizativas, grupos, usuarios y GPO — 2026-11-22T20:17:23+01:00
+
+[Extracto de líneas 42 a 52]
+PS> Get-ADOrganizationalUnit -Filter * | Select DistinguishedName
+OU=Administracion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Administradores,OU=Empresa,DC=iso29,DC=lan
+OU=Comercial,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Direccion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Empresa,DC=iso29,DC=lan
+OU=Equipos,OU=Empresa,DC=iso29,DC=lan
+OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+OU=Informatica,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Produccion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+
+[Extracto de líneas 81 a 90]
+PS> Get-ADDefaultDomainPasswordPolicy
+
+
+MinPasswordLength : 10
+ComplexityEnabled : True
+LockoutThreshold  : 5
+LockoutDuration   : 00:15:00
+MaxPasswordAge    : 42.00:00:00
+
+
+
+[Extracto de líneas 94 a 105]
+# ===== Corrección: sAMAccountName admite como máximo 20 caracteres =====
+# 'empleado2.administracion' (24) y 'empleado5.informatica' (21) fallaron con «The name provided is not a properly formed account name».
+PS> New-ADUser -SamAccountName empleado2.admon (OU=Administracion)
+PS> New-ADUser -SamAccountName empleado5.inform (OU=Informatica)
+
+PS> Get-ADUser -Filter * -SearchBase OU=Empresa (comprobación final)
+empleado2.admon      Administracion  iso29.lan/Empresa/Departamentos/Administracion/empleado2.admon grupos=GG-Administracion
+empleado3.comercial  Comercial       iso29.lan/Empresa/Departamentos/Comercial/empleado3.comercial grupos=GG-Comercial
+empleado1.direccion  Direccion       iso29.lan/Empresa/Departamentos/Direccion/empleado1.direccion grupos=GG-Direccion
+empleado5.inform     Informatica     iso29.lan/Empresa/Departamentos/Informatica/empleado5.inform grupos=GG-Informatica
+empleado4.produccion Produccion      iso29.lan/Empresa/Departamentos/Produccion/empleado4.produccion grupos=GG-Produccion

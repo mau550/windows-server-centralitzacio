@@ -1,0 +1,27 @@
+2026-12-01T12:28:12+01:00
+Comprobación de hipervisores en el entorno de ejecución.
+WARNING: The character device /dev/vboxdrv does not exist. Try
+
+           sudo /sbin/vboxconfig
+
+         and if that is not successful, try to re-install the package.
+
+         You will not be able to start VMs until this problem is fixed.
+VBoxManage: error: Failed to create the VirtualBox object!
+VBoxManage: error: Code NS_ERROR_SOCKET_FAIL (0xC1F30200) - IPC daemon socket error (extended info not available)
+VBoxManage: error: Most likely, the VirtualBox COM server is not running or failed to start.
+ls: cannot access '/dev/vboxdrv': No such file or directory
+ls: cannot access '/dev/kvm': No such file or directory
+Accelerators supported in QEMU binary:
+tcg
+kvm
+Ensayo QEMU 8.2.2 con TCG, UEFI y discos de trabajo QCOW2. La VM DC02 se creó con disco nuevo y arrancó Windows Setup desde la ISO de evaluación. Las VDI originales de SRV-DC y CLI-WIN11 se usaron como bases de solo lectura para el ensayo.
+
+Módulos detectados en el kernel del anfitrión. Los dispositivos no están expuestos a esta sesión.
+vboxdrv 696320 2 vboxnetadp,vboxnetflt, Live 0x0000000000000000 (OE)
+kvm_intel 487424 0 - Live 0x0000000000000000
+kvm 1404928 1 kvm_intel, Live 0x0000000000000000
+
+En el segundo intento se probó TCG con el modelo Nehalem y 1 vCPU en DC02 para completar el arranque. La captura E03-01 muestra la interfaz de Windows Server Setup. El diseño para VirtualBox prevé 2 vCPU.
+
+12:37–12:41 (Europe/Madrid). DC02 permaneció en «Searching for disks». En las dos consultas finales del monitor QMP, el disco de destino presentaba 17 lecturas, 0 escrituras y 0 bytes escritos. Se acredita la VM y el arranque de Windows Setup. La instalación no se verificó.

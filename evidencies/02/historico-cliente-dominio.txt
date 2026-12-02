@@ -1,0 +1,30 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/cli-win11/salidas/03-union-dominio.txt
+Alcance: Estado de dominio y canal seguro de un único cliente. Se omite la identidad administrativa.
+
+# cli-win11 · unión al dominio iso29.lan — 2026-11-22T22:46:54
+
+[Extracto de líneas 13 a 27]
+## Tras el reinicio — 2026-11-22T22:49:19
+
+PS C:\> Get-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain | Format-List
+
+
+Name         : CLI-WIN11
+Domain       : iso29.lan
+PartOfDomain : True
+
+
+
+
+
+PS C:\> Test-ComputerSecureChannel -Verbose
+True
+
+[Extracto de líneas 41 a 46]
+
+PS C:\> nltest /sc_query:iso29.lan
+Marcas: 30 HAS_IP  HAS_TIMESERV  Servicio de autenticación: Netlogon
+Nombre DC de confianza \\srv-dc.iso29.lan
+Estado de conexión DC de confianza Status = 0 0x0 NERR_Success
+El comando se completó correctamente

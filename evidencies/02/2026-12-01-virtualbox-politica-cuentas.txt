@@ -1,0 +1,39 @@
+VirtualBox 7.0.20 · SRV-DC · Configuración y comprobación de la directiva de cuenta.
+El mínimo pasó de 10 a 14 caracteres, manteniendo el umbral de cinco fallos y la ventana de 15 minutos.
+Una contraseña compleja de doce caracteres fue rechazada. A continuación se validó el bloqueo en una cuenta ficticia.
+
+MinPasswordLength           : 10
+PasswordHistoryCount        : 24
+ComplexityEnabled           : True
+ReversibleEncryptionEnabled : False
+LockoutThreshold            : 5
+LockoutDuration             : 00:15:00
+LockoutObservationWindow    : 00:15:00
+
+MinPasswordLength           : 14
+PasswordHistoryCount        : 24
+ComplexityEnabled           : True
+ReversibleEncryptionEnabled : False
+LockoutThreshold            : 5
+LockoutDuration             : 00:15:00
+LockoutObservationWindow    : 00:15:00
+
+PS>TerminatingError(Set-ADAccountPassword): "The password does not meet the length, complexity, or history requirement of the domain."
+Password12=Rejected
+
+2026-12-01T13:21:32.0117218+01:00
+
+SamAccountName  : nvidal
+Enabled         : True
+PasswordLastSet : 01/12/2026 13:21:32
+
+SamAccountName  : aferrer
+Enabled         : True
+PasswordLastSet : 01/12/2026 13:21:33
+
+2026-12-01T13:21:33.3146002+01:00
+Attempt=1 Accepted=False BadPwdCount=2 LockedOut=False
+Attempt=2 Accepted=False BadPwdCount=4 LockedOut=False
+Attempt=3 Accepted=False BadPwdCount=5 LockedOut=True
+Event4740=NotObserved
+Unlocked=True

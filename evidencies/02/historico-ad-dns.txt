@@ -1,0 +1,30 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/srv-dc/salidas/02-dominio-ad-ds.txt
+Alcance: DNS interno y comprobaciones básicas de salud del primer DC.
+
+# srv-dc · instalación de AD DS y creación del bosque iso29.lan — 2026-11-22T19:56:59+01:00
+
+[Extracto de líneas 54 a 67]
+PS> Get-DnsClientServerAddress (el DC usa su propio DNS)
+
+InterfaceAlias ServerAddresses
+-------------- ---------------
+Ethernet       {127.0.0.1}
+
+
+
+PS> Resolve-DnsName srv-dc.iso29.lan; Resolve-DnsName _ldap._tcp.iso29.lan -Type SRV
+192.168.29.13
+
+Name                 NameTarget       Port
+----                 ----------       ----
+_ldap._tcp.iso29.lan srv-dc.iso29.lan  389
+
+[Extracto de líneas 101 a 107]
+
+PS> dcdiag /test:Advertising /test:Services /test:NetLogons
+
+         ......................... SRV-DC passed test Connectivity
+         ......................... SRV-DC passed test Advertising
+         ......................... SRV-DC passed test NetLogons
+         ......................... SRV-DC passed test Services

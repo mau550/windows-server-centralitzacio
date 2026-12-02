@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201143256
+Username: CA-ISO29\VBoxLocal
+RunAs User: CA-ISO29\VBoxLocal
+Configuration Name:
+Machine: CA-ISO29 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noExit -Command Invoke-SConfigLogon
+Process ID: 2760
+PSVersion: 5.1.26100.1591
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.1591
+BuildVersion: 10.0.26100.1591
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+2026-12-01T14:32:56.2652026+01:00
+
+
+Name         : CA-ISO29
+Domain       : WORKGROUP
+PartOfDomain : False
+
+
+
+ActivePhysicalAdapters=1
+
+
+IPAddress    : 172.30.29.10
+PrefixLength : 24
+AddressState : Preferred
+
+
+
+
+
+Name   : CertSvc
+Status : Running
+
+
+
+
+
+Subject      : CN=servicio-pki.iso29.lan
+Issuer       : CN=ISO29-LAB-ROOT
+SerialNumber : 5200000002C814A5E941A291B7000000000002
+Thumbprint   : 9B1E849717D0BA655B1C30B5604B20065262D06D
+NotBefore    : 12/1/2026 2:21:44 PM
+NotAfter     : 12/1/2027 2:31:44 PM
+
+
+
+2.5.29.37: Server Authentication (1.3.6.1.5.5.7.3.1)
+2.5.29.17: DNS Name=servicio-pki.iso29.lan
+CertUtil: -CRL command completed successfully.
+
+
+Algorithm : SHA256
+Hash      : AADB649DA32CFCC75B285D053A11325A8A066912341B8774DF97D6963AB0FC1E
+Path      : C:\Users\VBoxLocal\iso29-pki\antes.crl
+
+
+
+Revoking "5200000002c814a5e941a291b7000000000002" -- Reason: Cessation of Operation
+CertUtil: -revoke command completed successfully.
+CertUtil: -CRL command completed successfully.
+
+
+Algorithm : SHA256
+Hash      : 4CA65A7BC1AE652C7BECA0B2FDAA73EDB0F6F9724CC562F33C67F005E3057A55
+Path      : C:\Users\VBoxLocal\iso29-pki\despues.crl
+
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261201143257
+**********************

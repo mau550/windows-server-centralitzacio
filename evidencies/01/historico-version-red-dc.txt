@@ -1,0 +1,23 @@
+Procedencia: laboratorio individual anterior (22/11/2026).
+Archivo original: maquinas/srv-dc/salidas/01-version-red-ip-fija.txt
+Alcance: Inventario y red anterior a la promoción. Se omiten consulta pública y detalles innecesarios.
+
+# srv-dc · versión, zona horaria e IP fija — 2026-11-22T19:56:31+01:00
+
+[Extracto de líneas 2 a 12]
+PS> Get-CimInstance Win32_OperatingSystem
+
+
+Caption        : Microsoft Windows Server 2025 Standard Evaluation
+Version        : 10.0.26100
+BuildNumber    : 26100
+CSName         : SRV-DC
+OSArchitecture : 64-bit
+
+
+
+[Extracto de líneas 35 a 39]
+InterfaceAlias : Ethernet
+IPv4           : 192.168.29.13
+Gateway        : 192.168.29.1
+DNS            : 192.168.29.1

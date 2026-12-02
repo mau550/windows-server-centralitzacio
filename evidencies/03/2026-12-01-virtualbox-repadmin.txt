@@ -1,0 +1,162 @@
+VirtualBox 7.0.20 · SRV-DC y DC02 · Cinco particiones de directorio por cada controlador.
+Tras la sincronización inicial de SYSVOL (DFSR 4604), se confirmó el CNAME de DC02.
+Se usó el alias GUID._msdcs del objeto NTDS como origen para sincronizar las cinco particiones hacia SRV-DC.
+repadmin /replsummary: cero fallos para ambos orígenes y ambos destinos.
+
+2026-12-01T13:38:22.8039789+01:00
+Bind to f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan succeeded.
+NTDSAPI V1 BindState, printing extended members.
+    bindAddr: f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan
+Extensions supported (cb=52):
+    BASE                             : Yes
+    ASYNCREPL                        : Yes
+    REMOVEAPI                        : Yes
+    MOVEREQ_V2                       : Yes
+    GETCHG_COMPRESS                  : Yes
+    DCINFO_V1                        : Yes
+    RESTORE_USN_OPTIMIZATION         : Yes
+    KCC_EXECUTE                      : Yes
+    ADDENTRY_V2                      : Yes
+    LINKED_VALUE_REPLICATION         : Yes
+    DCINFO_V2                        : Yes
+    INSTANCE_TYPE_NOT_REQ_ON_MOD     : Yes
+    CRYPTO_BIND                      : Yes
+    GET_REPL_INFO                    : Yes
+    STRONG_ENCRYPTION                : Yes
+    DCINFO_VFFFFFFFF                 : Yes
+    TRANSITIVE_MEMBERSHIP            : Yes
+    ADD_SID_HISTORY                  : Yes
+    POST_BETA3                       : Yes
+    GET_MEMBERSHIPS2                 : Yes
+    GETCHGREQ_V6 (WINDOWS XP PREVIEW): Yes
+    NONDOMAIN_NCS                    : Yes
+    GETCHGREQ_V8 (WINDOWS XP BETA 1) : Yes
+    GETCHGREPLY_V5 (WINDOWS XP BETA 2): Yes
+    GETCHGREPLY_V6 (WINDOWS XP BETA 2): Yes
+    ADDENTRYREPLY_V3 (WINDOWS XP BETA 3): Yes
+    GETCHGREPLY_V7 (WINDOWS XP BETA 3) : Yes
+    VERIFY_OBJECT (WINDOWS XP BETA 3): Yes
+    XPRESS_COMPRESSION               : Yes
+    DRS_EXT_ADAM                     : No
+    GETCHGREQ_V10                    : Yes
+    RECYCLE BIN FEATURE              : No
+    Database 32k Pages Feature       : No
+Site GUID: 593ca9a9-218f-4e5a-a9bb-e066e0632ecf
+Repl epoch: 0
+Forest GUID: 89cfefd5-a4cf-46dc-bf38-e3d88e5ea6af
+Security information on the binding is as follows:
+    SPN Requested:  LDAP/f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan
+    Authn Service:  9
+    Authn Level:  6
+    Authz Service:  0
+Default-First-Site-Name
+Current Site Options: (none)
+Consistency check on srv-dc.iso29.lan successful.
+Default-First-Site-Name
+Current Site Options: (none)
+Consistency check on dc02.iso29.lan successful.
+Partition=DC=iso29,DC=lan
+Sync from f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan to srv-dc.iso29.la
+n completed successfully.
+ByAliasExit=0
+Partition=CN=Configuration,DC=iso29,DC=lan
+Sync from f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan to srv-dc.iso29.la
+n completed successfully.
+ByAliasExit=0
+Partition=CN=Schema,CN=Configuration,DC=iso29,DC=lan
+Sync from f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan to srv-dc.iso29.la
+n completed successfully.
+ByAliasExit=0
+Partition=DC=DomainDnsZones,DC=iso29,DC=lan
+Sync from f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan to srv-dc.iso29.la
+n completed successfully.
+ByAliasExit=0
+Partition=DC=ForestDnsZones,DC=iso29,DC=lan
+Sync from f2b8c6d7-d499-4d90-a414-684c782e9a69._msdcs.iso29.lan to srv-dc.iso29.la
+n completed successfully.
+ByAliasExit=0
+Replication Summary Start Time: 2026-12-01 13:38:24
+
+Beginning data collection for replication summary, this may take awhile:
+  .....
+
+Source DSA          largest delta    fails/total %%   error
+ DC02                           0s    0 /   5    0
+ SRV-DC                    03m:58s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+ DC02                      03m:58s    0 /   5    0
+ SRV-DC                         0s    0 /   5    0
+Default-First-Site-Name\SRV-DC
+DSA Options: IS_GC
+Site Options: (none)
+DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+DSA invocationID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+
+==== INBOUND NEIGHBORS ======================================
+
+DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:38:24 was successful.
+
+CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:38:24 was successful.
+
+CN=Schema,CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:38:24 was successful.
+
+DC=DomainDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:38:24 was successful.
+
+DC=ForestDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:38:24 was successful.
+Default-First-Site-Name\DC02
+DSA Options: IS_GC
+Site Options: (none)
+DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+DSA invocationID: b0931102-6b40-48e3-a640-dcf60a6a00ae
+
+==== INBOUND NEIGHBORS ======================================
+
+DC=iso29,DC=lan
+    Default-First-Site-Name\SRV-DC via RPC
+        DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+        Last attempt @ 2026-12-01 13:37:20 was successful.
+
+CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\SRV-DC via RPC
+        DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+        Last attempt @ 2026-12-01 13:34:57 was successful.
+
+CN=Schema,CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\SRV-DC via RPC
+        DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+        Last attempt @ 2026-12-01 13:34:57 was successful.
+
+DC=DomainDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\SRV-DC via RPC
+        DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+        Last attempt @ 2026-12-01 13:34:26 was successful.
+
+DC=ForestDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\SRV-DC via RPC
+        DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+        Last attempt @ 2026-12-01 13:34:27 was successful.
+
+FailureCount     : 0
+FailureType      : Link
+FirstFailureTime : 01/12/2026 13:22:04
+LastError        : 1908
+Partner          : CN=NTDS Settings,CN=SRV-DC,CN=Servers,CN=Default-First-Site-Na
+                   me,CN=Sites,CN=Configuration,DC=iso29,DC=lan
+PartnerGuid      : a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+Server           : dc02.iso29.lan

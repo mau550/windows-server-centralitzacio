@@ -1,0 +1,41 @@
+Reparación de GRUB en una copia aislada de CLI-LINUX
+Fecha de la prueba: 2026-12-02T11:21:18+01:00
+Entorno: QEMU con TCG, BIOS, controlador SATA/AHCI, sin adaptador de red.
+Soporte: capa QCOW2 de trabajo sobre el VDI original, abierto como base de solo lectura.
+Arranque de rescate con el kernel e initramfs 6.12.117+deb13-amd64 de la propia VM.
+
+Se identificó /dev/sda como disco de arranque de la copia.
+Se seleccionó /dev/sda en debconf para grub-pc y se ejecutó:
+DEBIAN_FRONTEND=noninteractive dpkg --configure -a
+dpkg-query -s grub-pc
+dpkg --audit
+
+Salida:
+NAME   TYPE  SIZE FSTYPE MOUNTPOINTS
+sda    disk   20G
+|-sda1 part 18.9G ext4   /
+|-sda2 part    1K
+`-sda5 part  1.1G swap
+Setting up grub-pc (2.12-9+deb13u4) ...
+grub-pc: Running grub-install ...
+Installing for i386-pc platform.
+Installation finished. No error reported.
+  grub-install success for /dev/sda
+Generating grub configuration file ...
+Found background image: /usr/share/images/desktop-base/desktop-grub.png
+Found linux image: /boot/vmlinuz-6.12.117+deb13-amd64
+Found initrd image: /boot/initrd.img-6.12.117+deb13-amd64
+Found linux image: /boot/vmlinuz-6.12.107+deb13-amd64
+Found initrd image: /boot/initrd.img-6.12.107+deb13-amd64
+Found linux image: /boot/vmlinuz-6.12.43+deb13-amd64
+Found initrd image: /boot/initrd.img-6.12.43+deb13-amd64
+Warning: os-prober will not be executed to detect other bootable partitions.
+Systems on them will not be added to the GRUB boot configuration.
+Check GRUB_DISABLE_OS_PROBER documentation entry.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+Package: grub-pc
+Status: install ok installed
+
+dpkg --audit no devolvió incidencias. La reparación se aplicó a la copia aislada.
+La comprobación de la unión a iso29.lan sigue pendiente.

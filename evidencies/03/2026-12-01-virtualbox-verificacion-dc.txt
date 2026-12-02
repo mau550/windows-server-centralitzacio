@@ -1,0 +1,287 @@
+VirtualBox 7.0.20 · SRV-DC y DC02 · comprobación tras devolver SRV-DC al servicio.
+Los grupos temporales se observaron en ambos sentidos con el mismo ObjectGUID y se retiraron después.
+
+2026-12-01T13:47:38.9081189+01:00
+
+HostName         IPv4Address   IsGlobalCatalog IsReadOnly
+--------         -----------   --------------- ----------
+dc02.iso29.lan   192.168.29.22            True      False
+srv-dc.iso29.lan 192.168.29.13            True      False
+
+Server           Partition       Partner
+------           ---------       -------
+srv-dc.iso29.lan DC=iso29,DC=lan CN=NTDS Settings,CN=DC02,CN=Servers,CN=Defaul...
+
+srv-dc.iso29.lan ReplicationFailures=0
+srv-dc.iso29.lan SYSVOL=True
+srv-dc.iso29.lan NETLOGON=True
+
+Server         Partition       Partner
+------         ---------       -------
+dc02.iso29.lan DC=iso29,DC=lan CN=NTDS Settings,CN=SRV-DC,CN=Servers,CN=Defaul...
+
+dc02.iso29.lan ReplicationFailures=0
+dc02.iso29.lan SYSVOL=True
+dc02.iso29.lan NETLOGON=True
+Replication Summary Start Time: 2026-12-01 13:47:40
+
+Beginning data collection for replication summary, this may take awhile:
+  .....
+
+Source DSA          largest delta    fails/total %%   error
+ DC02                      09m:16s    2 /   5   40  (8524) The DSA operation is un
+able to proceed because of a DNS lookup failure.
+ SRV-DC                    12m:43s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+ DC02                      12m:43s    0 /   5    0
+ SRV-DC                    09m:16s    2 /   5   40  (8524) The DSA operation is un
+able to proceed because of a DNS lookup failure.
+
+Repadmin: running command /showrepl against full DC localhost
+Default-First-Site-Name\SRV-DC
+DSA Options: IS_GC
+Site Options: (none)
+DSA object GUID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+DSA invocationID: a6bd7c29-a2ad-4d4b-86a5-7d5c892f43a2
+
+==== INBOUND NEIGHBORS ======================================
+
+DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:46:06 was successful.
+
+CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:45:43 failed, result 8524 (0x214c):
+            The DSA operation is unable to proceed because of a DNS lookup failure
+.
+        1 consecutive failure(s).
+        Last success @ 2026-12-01 13:38:53.
+
+CN=Schema,CN=Configuration,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:45:43 failed, result 8524 (0x214c):
+            The DSA operation is unable to proceed because of a DNS lookup failure
+.
+        1 consecutive failure(s).
+        Last success @ 2026-12-01 13:38:24.
+
+DC=DomainDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:46:13 was successful.
+
+DC=ForestDnsZones,DC=iso29,DC=lan
+    Default-First-Site-Name\DC02 via RPC
+        DSA object GUID: f2b8c6d7-d499-4d90-a414-684c782e9a69
+        Last attempt @ 2026-12-01 13:46:10 was successful.
+
+Directory Server Diagnosis
+
+Performing initial setup:
+   Trying to find home server...
+   Home Server = srv-dc
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+      Starting test: Connectivity
+         ......................... SRV-DC passed test Connectivity
+
+   Testing server: Default-First-Site-Name\DC02
+      Starting test: Connectivity
+         ......................... DC02 passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+      Starting test: Advertising
+         ......................... SRV-DC passed test Advertising
+      Starting test: SysVolCheck
+         ......................... SRV-DC passed test SysVolCheck
+      Starting test: NetLogons
+         ......................... SRV-DC passed test NetLogons
+
+   Testing server: Default-First-Site-Name\DC02
+      Starting test: Advertising
+         ......................... DC02 passed test Advertising
+      Starting test: SysVolCheck
+         ......................... DC02 passed test SysVolCheck
+      Starting test: NetLogons
+         ......................... DC02 passed test NetLogons
+
+   Running partition tests on : ForestDnsZones
+
+   Running partition tests on : DomainDnsZones
+
+   Running partition tests on : Schema
+
+   Running partition tests on : Configuration
+
+   Running partition tests on : iso29
+
+   Running enterprise tests on : iso29.lan
+
+Directory Server Diagnosis
+
+Performing initial setup:
+   Trying to find home server...
+   Home Server = srv-dc
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+      Starting test: Connectivity
+         ......................... SRV-DC passed test Connectivity
+
+   Testing server: Default-First-Site-Name\DC02
+      Starting test: Connectivity
+         ......................... DC02 passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+
+   Testing server: Default-First-Site-Name\DC02
+
+            Starting test: DNS
+               Starting test: DNS
+
+                  DNS Tests are running and not hung. Please wait a few minutes...
+
+                  ......................... SRV-DC passed test DNS
+         ......................... DC02 passed test DNS
+
+   Running partition tests on : ForestDnsZones
+
+   Running partition tests on : DomainDnsZones
+
+   Running partition tests on : Schema
+
+   Running partition tests on : Configuration
+
+   Running partition tests on : iso29
+
+   Running enterprise tests on : iso29.lan
+      Starting test: DNS
+         ......................... iso29.lan passed test DNS
+srv-dc.iso29.lan *** PDC ***[[fe80::5f22:bedd:c3bf:ceb2%5]:123]:
+    ICMP: 0ms delay
+    NTP: +0.0000000s offset from srv-dc.iso29.lan
+        RefID: 'LOCL' [0x4C434F4C]
+        Stratum: 1
+dc02.iso29.lan[192.168.29.22:123]:
+    ICMP: 0ms delay
+    NTP: +0.6049080s offset from srv-dc.iso29.lan
+        RefID: srv-dc.iso29.lan [192.168.29.13]
+        Stratum: 2
+
+Warning:
+Reverse name resolution is best effort. It may not be
+correct since RefID field in time packets differs across
+NTP implementations and may not be using IP addresses.
+Schema master               srv-dc.iso29.lan
+Domain naming master        srv-dc.iso29.lan
+PDC                         srv-dc.iso29.lan
+RID pool manager            srv-dc.iso29.lan
+Infrastructure master       srv-dc.iso29.lan
+The command completed successfully.
+
+wsmid           : http://schemas.dmtf.org/wbem/wsman/identity/1/wsmanidentity.xsd
+ProtocolVersion : http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd
+ProductVendor   : Microsoft Corporation
+ProductVersion  : OS: 10.0.26100 SP: 0.0 Stack: 3.0
+
+2026-12-01T13:48:30.5146661+01:00
+dc02
+
+InstallationType : Server Core
+EditionID        : ServerStandardEval
+UBR              : 1742
+
+Name               Installed
+----               ---------
+AD-Domain-Services      True
+DNS                     True
+
+HotFixId  Description     InstalledOn
+--------  -----------     -----------
+KB5043113 Security Update 06/09/2024 0:00:00
+KB5043080 Security Update 06/09/2024 0:00:00
+KB5042098 Update          06/09/2024 0:00:00
+
+IPAddress    : 192.168.29.22
+PrefixLength : 24
+AddressState : Preferred
+
+ServerAddresses : {192.168.29.13, 192.168.29.22}
+
+InterfaceAlias InterfaceIndex AddressFamily ServerAddresses
+-------------- -------------- ------------- ---------------
+Ethernet                    5 IPv4          {127.0.0.1}
+Ethernet                    5 IPv4          {192.168.29.22, 192.168.29.13}
+DNS Server=192.168.29.13
+
+Name                           NameTarget       Port
+----                           ----------       ----
+_ldap._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan  389
+_ldap._tcp.dc._msdcs.iso29.lan dc02.iso29.lan    389
+
+Name                               NameTarget       Port
+----                               ----------       ----
+_kerberos._tcp.dc._msdcs.iso29.lan dc02.iso29.lan     88
+_kerberos._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan   88
+
+DNS Server=192.168.29.22
+
+Name                           NameTarget       Port
+----                           ----------       ----
+_ldap._tcp.dc._msdcs.iso29.lan dc02.iso29.lan    389
+_ldap._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan  389
+
+Name                               NameTarget       Port
+----                               ----------       ----
+_kerberos._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan   88
+_kerberos._tcp.dc._msdcs.iso29.lan dc02.iso29.lan     88
+
+Created=2026-12-01T13:48:54.8931055+01:00 Source=srv-dc.iso29.lan Group=REP-31f3452c9104 Guid=34762fad-4a51-4788-88b0-8da12b6c3c5f
+RepadminForced=False
+Read=2026-12-01T13:49:09.1608202+01:00 Destination=dc02.iso29.lan Guid=34762fad-4a51-4788-88b0-8da12b6c3c5f ElapsedSeconds=14.3
+Created=2026-12-01T13:49:09.4402204+01:00 Source=dc02.iso29.lan Group=REP-4efbffb94007 Guid=aac0649a-1266-4ba4-b8eb-cd75d2670ae7
+RepadminForced=False
+Read=2026-12-01T13:49:19.5771934+01:00 Destination=srv-dc.iso29.lan Guid=aac0649a-1266-4ba4-b8eb-cd75d2670ae7 ElapsedSeconds=10.1
+
+Comprobación de cierre tras converger los cinco contextos de réplica:
+2026-12-01T14:00:06.5503168+01:00
+Replication Summary Start Time: 2026-12-01 14:00:06
+
+Beginning data collection for replication summary, this may take awhile:
+
+  .....
+
+Source DSA          largest delta    fails/total %%   error
+
+ DC02                      03m:21s    0 /   5    0
+
+ SRV-DC                    06m:03s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+
+ DC02                      06m:03s    0 /   5    0
+
+ SRV-DC                    03m:21s    0 /   5    0
+
+Server           : dc02.iso29.lan
+Partner          : CN=NTDS Settings,CN=SRV-DC,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuratio
+                   n,DC=iso29,DC=lan
+FailureCount     : 0
+LastError        : 1908
+FirstFailureTime : 01/12/2026 13:22:04

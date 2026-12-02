@@ -1,0 +1,15 @@
+*.iso
+*.vdi
+*.vhd*
+*.qcow2
+*.ova
+*.evtx
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.private*
+.env
+config-local.*
+WindowsImageBackup/

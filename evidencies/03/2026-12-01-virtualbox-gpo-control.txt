@@ -1,0 +1,37 @@
+VirtualBox 7.0.20 · CLI-WIN11 como control fuera de la OU Piloto.
+nltest /sc_query verifica Netlogon. Se compararon el DN de ambos clientes y las claves de políticas.
+
+2026-12-01T13:57:45.3764678+01:00
+
+Name              : CLI-WIN11
+DistinguishedName : CN=CLI-WIN11,OU=Equipos,OU=Empresa,DC=iso29,DC=lan
+Enabled           : True
+
+Name              : CLI-WIN11-02
+DistinguishedName : CN=CLI-WIN11-02,OU=Piloto,OU=Equipos,OU=Empresa,DC=iso29,DC=lan
+Enabled           : True
+
+2026-12-01T13:57:46.7828924+01:00
+iso29\operador-lab
+
+Name         : CLI-WIN11
+PartOfDomain : True
+Domain       : iso29.lan
+
+Marcas: 30 HAS_IP  HAS_TIMESERV  Servicio de autenticación: Netlogon
+Nombre DC de confianza \\srv-dc.iso29.lan
+Estado de conexión DC de confianza Status = 0 0x0 NERR_Success
+El comando se completó correctamente
+NetlogonQueryExit=0
+           DC: \\dc02.iso29.lan
+      Dirección: \\192.168.29.22
+     GUID del DOM: 29d5a8d2-ab1e-41d3-83b7-d06a022c5df3
+     Nombre del DOM: iso29.lan
+  Nombre del bosque: iso29.lan
+ Nombre de sitio DC: Default-First-Site-Name
+Nuestro nombre de sitio: Default-First-Site-Name
+        Marcas: GC DS LDAP KDC TIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 LISTA DE CLAVES 0x40000
+El comando se completó correctamente
+LocatorExit=0
+InactivityTimeoutSecs=NotConfigured
+PilotLapsRegistryPresent=False

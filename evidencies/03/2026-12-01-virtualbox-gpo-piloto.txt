@@ -1,0 +1,93 @@
+VirtualBox 7.0.20 · CLI-WIN11-02 · consola de administración local.
+Canal seguro, DNS internos, directivas efectivas y estado del firewall.
+
+2026-12-01T13:47:40.0671639+01:00
+
+Name         : CLI-WIN11-02
+PartOfDomain : True
+Domain       : iso29.lan
+
+SecureChannel=True
+OriginalDNS=192.168.29.13,192.168.29.22
+
+ServerAddresses : {192.168.29.13, 192.168.29.22}
+
+           DC: \\dc02.iso29.lan
+      Dirección: \\192.168.29.22
+     GUID del DOM: 29d5a8d2-ab1e-41d3-83b7-d06a022c5df3
+     Nombre del DOM: iso29.lan
+  Nombre del bosque: iso29.lan
+ Nombre de sitio DC: Default-First-Site-Name
+Nuestro nombre de sitio: Default-First-Site-Name
+        Marcas: GC DS LDAP KDC TIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRE
+T WS DS_8 DS_9 DS_10 LISTA DE CLAVES 0x40000
+El comando se completó correctamente
+Actualizando directiva...
+
+La actualización de la directiva de equipo se completó correctamente.
+
+Herramienta de resultados para la Directiva de grupos del
+sistema operativo Microsoft (R) Windows (R) v2.0
+© Microsoft Corporation. Todos los derechos reservados.
+
+Creado el ‎01/‎12/‎2026 a las 13:47:51
+
+RSOP datos para  en CLI-WIN11-02 : modo de inicio de sesión
+------------------------------------------------------------
+
+Configuración del sistema operativo: Estación de trabajo miembro
+Versión del sistema operativo:       10.0.22631
+Nombre de sitio:                   Default-First-Site-Name
+Perfil móvil:
+Perfil local:
+¿Conectado a un vínculo de baja velocidad?: No
+
+CONFIGURACIÓN DE EQUIPO
+------------------------
+
+    Última vez que se aplicó la Directiva de grupo: 01/12/2026 a las 13:47:44
+    Directivas de grupo aplicadas desdedc02.iso29.lan
+    Umbral del vínculo de baja velocidad de las Directivas de grupo:500 kbps
+    Nombre de dominio:                   ISO29
+    Tipo de dominio:                     Windows 2008 o posterior
+
+    Objetos de directiva de grupo aplicados
+    ----------------------------------------
+        PILOTO-Inactividad
+        PILOTO-Firewall
+        PILOTO-LAPS
+        Default Domain Policy
+
+    Los objetos GPO siguientes no se aplicaron porque fueron filtrados
+    -------------------------------------------------------------------
+        Directiva de grupo local
+            Filtrar:  No aplicado (vacío)
+
+    El equipo es miembro de los grupos de seguridad siguientes
+    ----------------------------------------------------------
+        Administradores
+        Todos
+        Usuarios
+        NT AUTHORITY\NETWORK
+        Usuarios autentificados
+        Esta compañía
+        CLI-WIN11-02$
+        Domain Computers
+        Identidad afirmada de la autoridad de autenticación
+        Nivel obligatorio del sistema
+
+Name                  : Domain
+Enabled               : True
+DefaultInboundAction  : Block
+DefaultOutboundAction : Allow
+
+InactivityTimeoutSecs : 600
+
+BackupDirectory             : 2
+AdministratorAccountName    : AdminSoporte
+ADPasswordEncryptionEnabled : 1
+PasswordLength              : 20
+PasswordAgeDays             : 14
+
+TpmPresent : True
+TpmReady   : True

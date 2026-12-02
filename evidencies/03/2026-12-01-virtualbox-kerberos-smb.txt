@@ -1,0 +1,58 @@
+VirtualBox 7.0.20 · CLI-WIN11-02 · Sesiones de cuentas de dominio con Guest Control.
+Extractos de whoami /groups, klist get cifs/srv-dc.iso29.lan, klist y operaciones SMB.
+En SRV-DC, Comercial exige cifrado y combina permisos SMB Change/Read con ACL NTFS Modify/ReadAndExecute.
+
+2026-12-01T13:30:06.9378599+01:00
+iso29\aferrer
+Name         : CLI-WIN11-02
+PartOfDomain : True
+Domain       : iso29.lan
+ISO29\GG-Comercial
+ISO29\DL-SMB-Comercial-RW
+Un vale para cifs/srv-dc.iso29.lan se ha recuperado correctamente.
+Servidor: krbtgt/ISO29.LAN @ ISO29.LAN
+Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+KDC llamado: srv-dc.iso29.lan
+Servidor: cifs/srv-dc.iso29.lan @ ISO29.LAN
+Prueba RW
+Edición RW
+FileRemoved=True
+
+2026-12-01T13:30:09.2738255+01:00
+iso29\isotestro
+Name         : CLI-WIN11-02
+PartOfDomain : True
+Domain       : iso29.lan
+ISO29\DL-SMB-Comercial-RO
+Un vale para cifs/srv-dc.iso29.lan se ha recuperado correctamente.
+Servidor: krbtgt/ISO29.LAN @ ISO29.LAN
+Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+KDC llamado: srv-dc.iso29.lan
+Servidor: cifs/srv-dc.iso29.lan @ ISO29.LAN
+Contenido ficticio para prueba de permisos.
+AccessDenied=GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+
+2026-12-01T13:30:06.9894524+01:00
+iso29\nvidal
+Name         : CLI-WIN11-02
+PartOfDomain : True
+Domain       : iso29.lan
+ISO29\GG-SAT
+ISO29\DL-SMB-SAT-RW
+Un vale para cifs/srv-dc.iso29.lan se ha recuperado correctamente.
+Servidor: krbtgt/ISO29.LAN @ ISO29.LAN
+Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+KDC llamado: srv-dc.iso29.lan
+Servidor: cifs/srv-dc.iso29.lan @ ISO29.LAN
+AccessDenied=ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetContentCommand
+
+Repetición desde el primer cliente con la cuenta de SAT:
+2026-12-01T14:02:05.3183120+01:00
+iso29\nvidal
+Name         : CLI-WIN11
+PartOfDomain : True
+Domain       : iso29.lan
+Servidor: krbtgt/ISO29.LAN @ ISO29.LAN
+KDC llamado: srv-dc.iso29.lan
+Servidor: cifs/srv-dc.iso29.lan @ ISO29.LAN
+AccessDenied=ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetContentCommand

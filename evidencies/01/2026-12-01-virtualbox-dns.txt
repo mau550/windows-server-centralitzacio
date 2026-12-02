@@ -1,0 +1,37 @@
+2026-12-01T12:57:38+01:00 · VirtualBox 7.0.20 · CLI-WIN11 en lan-iso
+Origen 192.168.29.17. Servidor DNS consultado 192.168.29.13.
+Extracto de nltest /dsgetdc:iso29.lan /force, Resolve-DnsName -DnsOnly y Test-NetConnection -Port 389.
+Resultado esperado y observado: localizar SRV-DC, resolver A y SRV LDAP/Kerberos,
+conectar a TCP/389 y recibir NXDOMAIN para un nombre nuevo de control.
+
+DC: \\srv-dc.iso29.lan
+      Dirección: \\192.168.29.13
+     GUID del DOM: 29d5a8d2-ab1e-41d3-83b7-d06a022c5df3
+     Nombre del DOM: iso29.lan
+  Nombre del bosque: iso29.lan
+ Nombre de sitio DC: Default-First-Site-Name
+Nuestro nombre de sitio: Default-First-Site-Name
+        Marcas: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 LISTA DE CLAVES 0x40000
+El comando se completó correctamente
+
+Name      : srv-dc.iso29.lan
+Type      : A
+IPAddress : 192.168.29.13
+
+Name       : _ldap._tcp.dc._msdcs.iso29.lan
+Type       : SRV
+NameTarget : srv-dc.iso29.lan
+Port       : 389
+
+Name       : _kerberos._tcp.dc._msdcs.iso29.lan
+Type       : SRV
+NameTarget : srv-dc.iso29.lan
+Port       : 88
+
+ComputerName     : srv-dc.iso29.lan
+RemoteAddress    : 192.168.29.13
+RemotePort       : 389
+SourceAddress    : 192.168.29.17
+TcpTestSucceeded : True
+
+vbox-negative-66b23f9146c54f19b94d31d53845fca0.iso29.lan -> DNS_ERROR_RCODE_NAME_ERROR,Microsoft.DnsClient.Commands.ResolveDnsName

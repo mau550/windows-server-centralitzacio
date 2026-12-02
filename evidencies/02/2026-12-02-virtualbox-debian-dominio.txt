@@ -1,0 +1,167 @@
+Prueba de integración de Debian con Active Directory
+Fecha: 2026-12-02 · VirtualBox · CLI-LINUX / DEBIAN-ISO29
+Ámbito: red interna lan-iso, DC SRV-DC (192.168.29.13), cliente 192.168.29.16/24.
+Punto de retorno anterior al cambio: iso29-antes-de-unir-debian.
+Resultados esperados: arranque normal, unión válida, autenticación de las dos cuentas,
+sesión local solo para GG-SAT y acceso SMB de ese usuario solo a su departamento.
+
+Preparación
+Se completó la configuración de grub-pc en el disco /dev/sda tras ensayar
+la reparación en QEMU. dpkg --audit quedó sin salida.
+Se instalaron sssd y sus dependencias, así como samba-common-bin, desde paquetes
+oficiales comprobados con SHA-256 contra el índice APT del invitado.
+Se configuró DNS interno y se consultaron los registros SRV LDAP y Kerberos.
+
+2026-12-02T11:44:57+01:00
+debian-iso29
+Package: grub-pc
+Status: install ok installed
+samba-common-bin	2:4.22.11+dfsg-0+deb13u1
+sssd	2.10.1-2+deb13u1
+enp0s3           UP             192.168.29.16/24
+0 100 389 srv-dc.iso29.lan.
+0 100 389 dc02.iso29.lan.
+0 100 88 srv-dc.iso29.lan.
+0 100 88 dc02.iso29.lan.
+
+Unión
+realm -v join --client-software=sssd --membership-software=samba --user=operador-lab iso29.lan
+realm deny --all
+realm permit -g gg-sat@iso29.lan
+pam-auth-update --enable mkhomedir
+adcli testjoin --domain=iso29.lan --verbose
+realm list
+
+El primer intento con adcli creó la cuenta de equipo, pero devolvió
+«Message stream modified» al cambiar su contraseña con Kerberos.
+El nuevo intento usó el mecanismo de unión de Samba y mantuvo SSSD para NSS y PAM.
+
+Extracto de la unión y comprobación de la cuenta de equipo:
+Unión de Debian a iso29.lan y autorización por grupo SAT
+ * Resolving: _ldap._tcp.iso29.lan
+ * Performing LDAP DSE lookup on: 192.168.29.13
+ * Performing LDAP DSE lookup on: 192.168.29.22
+ * Successfully discovered: iso29.lan
+Password for operador-lab:  * Unconditionally checking packages
+ * Resolving required packages
+ * LANG=C LOGNAME=root /usr/bin/net --configfile /var/cache/realmd/realmd-smb-conf.KRI5Y3 -U operador-lab --use-kerberos=required ads join iso29.lan
+Using short domain name -- ISO29
+Joined 'DEBIAN-ISO29' to dns domain 'iso29.lan'
+ * LANG=C LOGNAME=root /usr/bin/net --configfile /var/cache/realmd/realmd-smb-conf.KRI5Y3 -U operador-lab ads keytab create
+ * /usr/sbin/update-rc.d sssd enable
+ * /usr/sbin/service sssd restart
+ * Successfully enrolled machine in realm
+
+active
+ * Found realm in keytab: ISO29.LAN
+ * Found computer name in keytab: DEBIAN-ISO29
+ * Found service principal in keytab: HOST/debian-iso29.iso29.lan
+ * Found service principal in keytab: RestrictedKrbHost/DEBIAN-ISO29
+ * Found service principal in keytab: host/DEBIAN-ISO29
+ * Found service principal in keytab: host/debian-iso29.iso29.lan
+ * Found host qualified name in keytab: debian-iso29.iso29.lan
+ * Found service principal in keytab: host/debian-iso29.iso29.lan
+ * Found service principal in keytab: host/debian-iso29.iso29.lan
+ * Using domain name: iso29.lan
+ * Using computer account name: DEBIAN-ISO29
+ * Using domain realm: iso29.lan
+ * Discovering domain controllers: _ldap._tcp.iso29.lan
+ * Sending NetLogon ping to domain controller: srv-dc.iso29.lan
+ * Sending NetLogon ping to domain controller: dc02.iso29.lan
+ ! Couldn't perform discovery search: Can't contact LDAP server
+ * Received NetLogon info from: srv-dc.iso29.lan
+ * Authenticated as default/reset computer account: DEBIAN-ISO29
+ * Using GSS-SPNEGO for SASL bind
+ * Looked up short domain name: ISO29
+ * Looked up domain SID: S-1-5-21-1286854859-4278106775-1813298259
+ * Received NetLogon info from: srv-dc.iso29.lan
+Sucessfully validated join to domain iso29.lan
+iso29.lan
+  type: kerberos
+  realm-name: ISO29.LAN
+  domain-name: iso29.lan
+  configured: kerberos-member
+  server-software: active-directory
+  client-software: sssd
+  required-package: sssd-tools
+  required-package: sssd
+  required-package: libnss-sss
+  required-package: libpam-sss
+  required-package: adcli
+  required-package: samba-common-bin
+  login-formats: %U@iso29.lan
+  login-policy: allow-permitted-logins
+  permitted-logins:
+  permitted-groups: gg-sat@iso29.lan
+
+Pruebas de identidad, autenticación y autorización
+Se consultaron id y getent. Se validó Kerberos con kinit, kvno cifs/srv-dc.iso29.lan y klist.
+Las sesiones locales se probaron con su -l desde la cuenta local sin privilegios.
+Se consultaron los recursos SAT y Comercial con smbclient --use-kerberos=required -c ls.
+El cliente SMB emitió un aviso al releer el descriptor de entrada. En SAT devolvió
+código 0 y el listado del directorio. En Comercial el servidor devolvió acceso denegado.
+
+Identidad y pertenencia al grupo SAT
+gg-sat@iso29.lan:*:564801115:nvidal@iso29.lan
+uid=564801116(nvidal@iso29.lan) gid=564800513(domain users@iso29.lan) groups=564800513(domain users@iso29.lan),564801134(dl-smb-sat-rw@iso29.lan),564801115(gg-sat@iso29.lan)
+uid=564801117(aferrer@iso29.lan) gid=564800513(domain users@iso29.lan) groups=564800513(domain users@iso29.lan),564801130(dl-smb-comercial-rw@iso29.lan),564801104(gg-comercial@iso29.lan)
+
+Kerberos con la identidad SAT
+Password for nvidal@ISO29.LAN:
+cifs/srv-dc.iso29.lan@ISO29.LAN: kvno = 2
+Ticket cache: FILE:/tmp/tmp.8HwaXta9xm
+Default principal: nvidal@ISO29.LAN
+
+Valid starting     Expires            Service principal
+12/02/26 11:49:16  12/02/26 21:49:16  krbtgt/ISO29.LAN@ISO29.LAN
+	renew until 12/03/26 11:49:16
+12/02/26 11:49:16  12/02/26 21:49:16  cifs/srv-dc.iso29.lan@ISO29.LAN
+	renew until 12/03/26 11:49:16
+
+Control de autenticación de la cuenta Comercial
+Password for aferrer@ISO29.LAN:
+Ticket cache: FILE:/tmp/tmp.y1FAMZ4iOw
+Default principal: aferrer@ISO29.LAN
+
+Valid starting     Expires            Service principal
+12/02/26 11:49:17  12/02/26 21:49:17  krbtgt/ISO29.LAN@ISO29.LAN
+	renew until 12/03/26 11:49:17
+
+PAM local mediante su desde adminlab a nvidal@iso29.lan (código 0)
+Password:
+nvidal@iso29.lan
+domain users@iso29.lan gg-sat@iso29.lan dl-smb-sat-rw@iso29.lan
+/home/nvidal@iso29.lan
+Connection to 127.0.0.1 closed.
+
+PAM local mediante su desde adminlab a aferrer@iso29.lan (código 1)
+Password:
+su: Permission denied
+Connection to 127.0.0.1 closed.
+
+SMB con Kerberos obligatorio y la identidad SAT
+SAT (código 0)
+Error reading password from file descriptor 0: empty password
+  .                                   D        0  Tue Dec  1 13:19:20 2026
+  ..                                  D        0  Tue Dec  1 13:19:20 2026
+
+		12798719 blocks of size 4096. 8732616 blocks available
+
+Comercial (código 1)
+Error reading password from file descriptor 0: empty password
+NT_STATUS_ACCESS_DENIED listing \*
+
+Retorno del acceso temporal y verificación tras reiniciar
+Se retiraron la regla sudo y la herramienta de integración usadas para la prueba.
+VirtualBox reinició CLI-LINUX con nic1=intnet, intnet1=lan-iso y nic2=none.
+El controlador confirmó la cuenta habilitada de Debian y el acceso TCP/22
+a su dirección de la LAN. Se eliminó del DNS únicamente la IP del adaptador NAT.
+
+2026-12-02T11:55:41.6065546+01:00
+Name              : DEBIAN-ISO29
+Enabled           : True
+DNSHostName       : debian-iso29.iso29.lan
+DistinguishedName : CN=DEBIAN-ISO29,CN=Computers,DC=iso29,DC=lan
+Retirado el registro temporal 10.0.3.15
+DNS LAN: 192.168.29.16
+DebianLanTcp22=True

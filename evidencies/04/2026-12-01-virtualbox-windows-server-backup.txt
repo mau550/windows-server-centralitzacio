@@ -1,0 +1,66 @@
+VirtualBox 7.0.20 · SRV-DC · Windows Server Backup ejecutado en consola elevada.
+Disco dedicado de 96 GiB, volumen NTFS W: (E: estaba asignado a una unidad óptica).
+wbadmin start backup -backupTarget:W: -include:C: -allCritical -systemState -vssCopy -quiet
+wbadmin get versions -backupTarget:W:
+
+2026-12-01T13:13:15.3731727+01:00
+
+Number            : 1
+FriendlyName      : VBOX HARDDISK
+PartitionStyle    : RAW
+OperationalStatus : Online
+Size              : 103079215104
+
+DriveLetter FriendlyName FileSystemType DriveType HealthStatus OperationalStatus
+----------- ------------ -------------- --------- ------------ -----------------
+W           Iso29Backup  NTFS           Fixed     Healthy      OK
+
+DriveLetter     : W
+FileSystemLabel : Iso29Backup
+SizeRemaining   : 102961016832
+Size            : 103061385216
+
+FullName : C:\PruebaRecuperacion\testigo.txt
+Length   : 65
+
+Algorithm : SHA256
+Hash      : BCFDD74A5C438E721E4A1FCDC6B20FF0576E2CF642C99CEB1448BB928E2B4E24
+Path      : C:\PruebaRecuperacion\testigo.txt
+
+O:BAG:DUD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+This will back up EFI(EFI System Partition) (100.00 MB),Windows(C:),(\\?\Volume{45
+f29425-ac8b-4462-b7d5-5abd35aff271}\) to W:.
+The backup operation to W: is starting.
+Creating a shadow copy of the volumes specified for backup...
+Creating a shadow copy of the volumes specified for backup...
+Creating a backup of volume EFI(EFI System Partition) (100.00 MB), copied (0%).
+Creating a backup of volume EFI(EFI System Partition) (100.00 MB), copied (0%).
+Creating a backup of volume EFI(EFI System Partition) (100.00 MB), copied (100%).
+The backup of volume EFI(EFI System Partition) (100.00 MB) completed successfully.
+
+The backup of volume Windows(C:) completed successfully.
+Creating a backup of volume  (674.00 MB), copied (100%).
+Summary of the backup operation:
+------------------
+
+The backup operation successfully completed.
+The backup of volume EFI(EFI System Partition) (100.00 MB) completed successfully.
+
+The backup of volume Windows(C:) completed successfully.
+The backup of volume  (674.00 MB) completed successfully.
+Log of files successfully backed up:
+C:\WINDOWS\Logs\WindowsServerBackup\Backup-01-12-2026_12-13-51.log
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Backup time: 01/12/2026 13:13
+Backup target: Fixed Disk labeled W:
+Version identifier: 12/01/2026-12:13
+Can recover: Volume(s), File(s), Application(s), Bare Metal Recovery, System State
+
+Snapshot ID: {8d9f0f92-3198-4d35-beae-36fb09601bf1}
+BackupSeconds=288.6

@@ -1,0 +1,132 @@
+VirtualBox 7.0.20 · SRV-DC en lan-iso · Extracto elevado anterior a los cambios.
+Consultas de roles, AD, DNS, OU y política. DCDiag superó Connectivity, Advertising,
+SysVolCheck, NetLogons y Services. Se detectó el mínimo previo de 10 caracteres.
+
+2026-12-01T12:59:05.5702893+01:00
+Elevated=True
+
+Caption     : Microsoft Windows Server 2025 Standard Evaluation
+Version     : 10.0.26100
+BuildNumber : 26100
+
+InstallationType : Server
+EditionID        : ServerStandardEval
+UBR              : 1742
+
+Ethernet IPv4: 192.168.29.13
+
+InterfaceAlias              ServerAddresses
+--------------              ---------------
+Ethernet                    {127.0.0.1}
+Loopback Pseudo-Interface 1 {}
+
+Name                  Installed
+----                  ---------
+AD-Domain-Services         True
+DNS                        True
+Windows-Server-Backup      True
+
+DNSRoot     : iso29.lan
+DomainMode  : Windows2025Domain
+PDCEmulator : srv-dc.iso29.lan
+
+RootDomain : iso29.lan
+ForestMode : Windows2025Forest
+
+HostName         IPv4Address   IsGlobalCatalog
+--------         -----------   ---------------
+srv-dc.iso29.lan 192.168.29.13            True
+
+ZoneName         IsDsIntegrated
+--------         --------------
+_msdcs.iso29.lan           True
+0.in-addr.arpa            False
+127.in-addr.arpa          False
+255.in-addr.arpa          False
+iso29.lan                  True
+
+ComplexityEnabled           : True
+DistinguishedName           : DC=iso29,DC=lan
+LockoutDuration             : 00:15:00
+LockoutObservationWindow    : 00:15:00
+LockoutThreshold            : 5
+MaxPasswordAge              : 42.00:00:00
+MinPasswordAge              : 1.00:00:00
+MinPasswordLength           : 10
+objectClass                 : {domainDNS}
+objectGuid                  : 29d5a8d2-ab1e-41d3-83b7-d06a022c5df3
+PasswordHistoryCount        : 24
+ReversibleEncryptionEnabled : False
+
+DistinguishedName
+-----------------
+OU=Administracion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Administradores,OU=Empresa,DC=iso29,DC=lan
+OU=Comercial,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Direccion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Domain Controllers,DC=iso29,DC=lan
+OU=Empresa,DC=iso29,DC=lan
+OU=Equipos,OU=Empresa,DC=iso29,DC=lan
+OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+OU=Informatica,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+OU=Produccion,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+
+SamAccountName    DistinguishedName
+--------------    -----------------
+GG-Administracion CN=GG-Administracion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+GG-Comercial      CN=GG-Comercial,OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+GG-Direccion      CN=GG-Direccion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+GG-Informatica    CN=GG-Informatica,OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+GG-Produccion     CN=GG-Produccion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan
+
+Name      DNSHostName         DistinguishedName
+----      -----------         -----------------
+SRV-DC    srv-dc.iso29.lan    CN=SRV-DC,OU=Domain Controllers,DC=iso29,DC=lan
+CLI-WIN11 cli-win11.iso29.lan CN=CLI-WIN11,OU=Equipos,OU=Empresa,DC=iso29,DC=lan
+
+Name     Path
+----     ----
+ADMIN$   C:\WINDOWS
+C$       C:\
+IPC$
+NETLOGON C:\WINDOWS\SYSVOL\sysvol\iso29.lan\SCRIPTS
+SYSVOL   C:\WINDOWS\SYSVOL\sysvol
+
+Directory Server Diagnosis
+
+Performing initial setup:
+   Trying to find home server...
+   Home Server = srv-dc
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+      Starting test: Connectivity
+         ......................... SRV-DC passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\SRV-DC
+      Starting test: Advertising
+         ......................... SRV-DC passed test Advertising
+      Starting test: SysVolCheck
+         ......................... SRV-DC passed test SysVolCheck
+      Starting test: NetLogons
+         ......................... SRV-DC passed test NetLogons
+      Starting test: Services
+         ......................... SRV-DC passed test Services
+
+   Running partition tests on : ForestDnsZones
+
+   Running partition tests on : DomainDnsZones
+
+   Running partition tests on : Schema
+
+   Running partition tests on : Configuration
+
+   Running partition tests on : iso29
+
+   Running enterprise tests on : iso29.lan

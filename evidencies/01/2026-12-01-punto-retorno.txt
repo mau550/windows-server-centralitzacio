@@ -1,0 +1,8 @@
+2026-12-01T12:36:44+01:00
+Punto de retorno del disco de SRV-DC en el laboratorio de anfitrión.
+Formato: VDI
+Tamaño: 16282288128 bytes
+SHA-256 del origen: 0ca1886c50dd7e71a2ed1f7525ee006b3934c6abeaaedf27d05352edf5f4ec08
+SHA-256 de la copia: 0ca1886c50dd7e71a2ed1f7525ee006b3934c6abeaaedf27d05352edf5f4ec08
+Comparación: ambos hashes coinciden.
+Ámbito: copia del disco para preservar el punto de partida. La prueba de arranque desde la copia y la recuperación compatible con AD siguen pendientes.

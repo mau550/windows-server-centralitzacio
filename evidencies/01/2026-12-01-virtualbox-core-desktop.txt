@@ -1,0 +1,30 @@
+VirtualBox 7.0.20 · 2 vCPU y 4096 MiB configurados en ambos invitados.
+Tres muestras de RAM por equipo. RAM usada = RAM visible al SO menos memoria disponible.
+Disco usado del volumen C: = capacidad menos espacio restante.
+Las mediciones reflejan cada instalación y su carga de laboratorio, incluidos los servicios adicionales de SRV-DC.
+
+Host                 : SRV-DC
+Install              : Server
+GuestMiB             : 4080
+VCPU                 : 2
+UsedSystemDiskGiB    : 15,54
+SampleAverageUsedMiB : 1937
+
+At                                UsedMiB AvailableMiB
+--                                ------- ------------
+2026-12-01T13:55:14.5617878+01:00    1937         2143
+2026-12-01T13:55:17.8790065+01:00    1936         2144
+2026-12-01T13:55:21.2016941+01:00    1937         2143
+
+Host                 : DC02
+Install              : Server Core
+GuestMiB             : 4080
+VCPU                 : 2
+UsedSystemDiskGiB    : 8,27
+SampleAverageUsedMiB : 1404
+
+At                                UsedMiB AvailableMiB
+--                                ------- ------------
+2026-12-01T13:55:32.2318500+01:00    1407         2673
+2026-12-01T13:55:35.5445865+01:00    1403         2677
+2026-12-01T13:55:38.8273114+01:00    1403         2677

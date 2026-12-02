@@ -1,0 +1,53 @@
+VirtualBox 7.0.20 · SRV-DC · Windows PowerShell elevado
+Ejecución de 02-importar-usuarios.ps1 con 02-usuarios.csv: primero -WhatIf, después ejecución real.
+Se consultaron las cinco cuentas en AD y se verificó la pertenencia al grupo previsto.
+
+2026-12-01T13:14:24.1175752+01:00
+What if: Performing the operation "Crear OU" on target "OU=Piloto,OU=Equipos,OU=Empresa,DC=iso29,DC=lan".
+What if: Performing the operation "Crear OU" on target "OU=SAT,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan".
+What if: Performing the operation "Crear grupo global de seguridad" on target "GG-SAT".
+What if: Performing the operation "Crear cuenta ficticia" on target "nvidal".
+What if: Performing the operation "Agregar a GG-SAT" on target "nvidal".
+What if: Performing the operation "Crear cuenta ficticia" on target "aferrer".
+What if: Performing the operation "Agregar a GG-Comercial" on target "aferrer".
+What if: Performing the operation "Crear cuenta ficticia" on target "msoler".
+What if: Performing the operation "Agregar a GG-Direccion" on target "msoler".
+What if: Performing the operation "Crear cuenta ficticia" on target "lserra".
+What if: Performing the operation "Agregar a GG-Administracion" on target "lserra".
+What if: Performing the operation "Crear cuenta ficticia" on target "pblasco".
+What if: Performing the operation "Agregar a GG-Produccion" on target "pblasco".
+
+Sam                : nvidal
+Enabled            : True
+ChangeAtFirstLogon : True
+DepartmentGroup    : {CN=GG-SAT,OU=Grupos,OU=Empresa,DC=iso29,DC=lan}
+DN                 : CN=Nora
+                     Vidal,OU=SAT,OU=Departamentos,OU=Empresa,DC=iso29,DC=lan
+
+Sam                : aferrer
+Enabled            : True
+ChangeAtFirstLogon : True
+DepartmentGroup    : {CN=GG-Comercial,OU=Grupos,OU=Empresa,DC=iso29,DC=lan}
+DN                 : CN=Aina Ferrer,OU=Comercial,OU=Departamentos,OU=Empresa,DC=i
+                     so29,DC=lan
+
+Sam                : msoler
+Enabled            : True
+ChangeAtFirstLogon : True
+DepartmentGroup    : {CN=GG-Direccion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan}
+DN                 : CN=Marc Soler,OU=Direccion,OU=Departamentos,OU=Empresa,DC=is
+                     o29,DC=lan
+
+Sam                : lserra
+Enabled            : True
+ChangeAtFirstLogon : True
+DepartmentGroup    : {CN=GG-Administracion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan}
+DN                 : CN=Laia Serra,OU=Administracion,OU=Departamentos,OU=Empresa,
+                     DC=iso29,DC=lan
+
+Sam                : pblasco
+Enabled            : True
+ChangeAtFirstLogon : True
+DepartmentGroup    : {CN=GG-Produccion,OU=Grupos,OU=Empresa,DC=iso29,DC=lan}
+DN                 : CN=Pau Blasco,OU=Produccion,OU=Departamentos,OU=Empresa,DC=i
+                     so29,DC=lan

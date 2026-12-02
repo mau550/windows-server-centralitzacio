@@ -1,0 +1,174 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261201143409
+Username: ISO29\operador-lab
+RunAs User: ISO29\operador-lab
+Configuration Name:
+Machine: SRV-DC (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\system32\WindowsPowerShell\v1.0\PowerShell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\operador-lab\iso29-validation\sct-audit.ps1
+Process ID: 6584
+PSVersion: 5.1.26100.1591
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.1591
+BuildVersion: 10.0.26100.1591
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+2026-12-01T14:34:09.7382863+01:00
+SRV-DC
+
+
+Path   : C:\Users\operador-lab\iso29-validation\SCT\GPO2PolicyRules.exe
+Status : Valid
+Signer : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond,
+         S=Washington, C=US
+
+
+
+
+
+Path   : C:\Users\operador-lab\iso29-validation\SCT\PolicyRulesFileBuilder.exe
+Status : Valid
+Signer : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond,
+         S=Washington, C=US
+
+
+
+
+
+Algorithm : SHA256
+Hash      : 0FC1619E1B4A3EB88E3268361566EB3E911FE0D714046B4D09E843E8DAE495D5
+Path      : C:\Users\operador-lab\iso29-validation\SCT\MSFT-WS2025-v2602.PolicyRules
+
+
+
+ExportedGpoRules=119
+
+The command was successfully executed.
+BaselineControls=204
+
+Count Name
+----- ----
+    8 AuditSubcategory, Coincide
+   22 AuditSubcategory, Difiere
+    2 ComputerConfig, Coincide
+    4 ComputerConfig, Revision manual de tipo de registro
+  104 ComputerConfig, Sin valor explicito observado
+   28 SecurityTemplate, Coincide
+   13 SecurityTemplate, Difiere
+   23 SecurityTemplate, Sin valor explicito observado
+
+
+
+
+Control    : Software\Policies\Microsoft\Windows\EventLog\Application\MaxSize
+Referencia : 32768
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Software\Policies\Microsoft\Windows\EventLog\Security\MaxSize
+Referencia : 196608
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Software\Policies\Microsoft\Windows\EventLog\System\MaxSize
+Referencia : 32768
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Software\Policies\Microsoft\WindowsFirewall\DomainProfile\EnableFire
+             wall
+Referencia : 1
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\EnableFir
+             ewall
+Referencia : 1
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Software\Policies\Microsoft\WindowsFirewall\PublicProfile\EnableFire
+             wall
+Referencia : 1
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : MinimumPasswordLength
+Referencia : 14
+Observado  : 14
+Resultado  : Coincide
+
+Control    : LockoutBadCount
+Referencia : 3
+Observado  : 5
+Resultado  : Difiere
+
+Control    : MACHINE\System\CurrentControlSet\Control\Lsa\MSV1_0\AuditReceivingNT
+             LMTraffic
+Referencia : 2
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Paramete
+             rs\RequireSecuritySignature
+Referencia : 1
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\re
+             quiresecuritysignature
+Referencia : 1
+Observado  : 1
+Resultado  : Coincide
+
+Control    : MACHINE\System\CurrentControlSet\Services\NTDS\Parameters\LdapEnforc
+             eChannelBinding
+Referencia : 2
+Observado  :
+Resultado  : Sin valor explicito observado
+
+Control    : Audit Kerberos Authentication Service
+Referencia : 3
+Observado  : 1
+Resultado  : Difiere
+
+Control    : Audit User Account Management
+Referencia : 3
+Observado  : 1
+Resultado  : Difiere
+
+
+
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction
+----    ------- -------------------- ---------------------
+Domain     True                Block                 Allow
+Private    True                Block                 Allow
+Public     True                Block                 Allow
+
+
+
+
+EnableSMB1Protocol       : False
+EnableSMB2Protocol       : True
+RequireSecuritySignature : True
+EncryptData              : False
+EnableAuthRateLimiter    : True
+Smb2DialectMin           : 0
+
+
+
+
+
+Name        : Comercial
+EncryptData : True
+
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261201143414
+**********************

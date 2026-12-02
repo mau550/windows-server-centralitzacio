@@ -1,0 +1,10 @@
+VirtualBox 7.0.20 · CLI-WIN11-02 · Extracto de dsregcmd /status.
+El piloto está unido a AD DS. El estado de registro y de PRT de Microsoft Entra aparece aquí.
+
+2026-12-01T14:30:23.6708635+01:00
+CLI-WIN11-02
+
+             AzureAdJoined : NO
+          EnterpriseJoined : NO
+              DomainJoined : YES
+                AzureAdPrt : NO

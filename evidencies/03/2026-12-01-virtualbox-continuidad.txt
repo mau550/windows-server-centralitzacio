@@ -1,0 +1,82 @@
+VirtualBox 7.0.20 · SRV-DC detenido durante la preparación de la copia aislada.
+El intervalo siguiente es la ventana de observación del ensayo, no toda la parada.
+CLI-WIN11-02 usó DNS internos .13/.22 y una cuenta ficticia sin inicio previo.
+
+2026-12-01T13:44:30+01:00
+"DC02" {654fdfba-de8b-43a3-9c19-e24a3590747b}
+"CLI-WIN11-02" {f05c1ba9-fd3a-4f27-80ff-73e9b1c89ce0}
+GuestExit=0
+2026-12-01T13:44:52+01:00
+2026-12-01T13:44:52+01:00
+"srv-dc" {ef0de7ce-d8b6-4406-99a4-68ce6f0a60aa}
+"DC02" {654fdfba-de8b-43a3-9c19-e24a3590747b}
+"CLI-WIN11-02" {f05c1ba9-fd3a-4f27-80ff-73e9b1c89ce0}
+
+2026-12-01T13:44:42.3276578+01:00
+iso29\isofailover
+
+
+Name         : CLI-WIN11-02
+PartOfDomain : True
+Domain       : iso29.lan
+
+
+
+
+Name                           NameTarget       Port
+----                           ----------       ----
+_ldap._tcp.dc._msdcs.iso29.lan srv-dc.iso29.lan  389
+_ldap._tcp.dc._msdcs.iso29.lan dc02.iso29.lan    389
+srv-dc.iso29.lan
+dc02.iso29.lan
+
+
+           DC: \\dc02.iso29.lan
+      Dirección: \\192.168.29.22
+     GUID del DOM: 29d5a8d2-ab1e-41d3-83b7-d06a022c5df3
+     Nombre del DOM: iso29.lan
+  Nombre del bosque: iso29.lan
+ Nombre de sitio DC: Default-First-Site-Name
+Nuestro nombre de sitio: Default-First-Site-Name
+        Marcas: GC DS LDAP KDC TIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 LISTA DE CLAVES 0x40000
+El comando se completó correctamente
+
+El id. de inicio de sesión actual es 0:0x224cb1
+Un vale para ldap/dc02.iso29.lan se ha recuperado correctamente.
+
+Vales almacenados en caché: (3)
+
+#0>	Cliente: isofailover @ ISO29.LAN
+	Servidor: krbtgt/ISO29.LAN @ ISO29.LAN
+	Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+	Marcas de vale 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize
+	Hora de inicio: 12/1/2026 13:44:47 (local)
+	Hora de finalización:   12/1/2026 23:44:47 (local)
+	Hora de renovación: 12/8/2026 13:44:30 (local)
+	Tipo de clave de sesión: AES-256-CTS-HMAC-SHA1-96
+	Marcas de caché: 0x1 -> PRIMARY
+	KDC llamado: dc02.iso29.lan
+
+#1>	Cliente: isofailover @ ISO29.LAN
+	Servidor: ldap/dc02.iso29.lan @ ISO29.LAN
+	Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+	Marcas de vale 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Hora de inicio: 12/1/2026 13:44:47 (local)
+	Hora de finalización:   12/1/2026 23:44:47 (local)
+	Hora de renovación: 12/8/2026 13:44:30 (local)
+	Tipo de clave de sesión: AES-256-CTS-HMAC-SHA1-96
+	Marcas de caché: 0
+	KDC llamado: dc02.iso29.lan
+
+#2>	Cliente: isofailover @ ISO29.LAN
+	Servidor: LDAP/dc02.iso29.lan/iso29.lan @ ISO29.LAN
+	Tipo de cifrado de vale Kerberos: AES-256-CTS-HMAC-SHA1-96
+	Marcas de vale 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Hora de inicio: 12/1/2026 13:44:30 (local)
+	Hora de finalización:   12/1/2026 23:44:30 (local)
+	Hora de renovación: 12/8/2026 13:44:30 (local)
+	Tipo de clave de sesión: AES-256-CTS-HMAC-SHA1-96
+	Marcas de caché: 0
+	KDC llamado: dc02.iso29.lan
+
+SRV-DCPort445=False
