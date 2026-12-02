@@ -39,6 +39,6 @@ La interrupción medida aprovechó la parada ordenada de SRV-DC para clonar sus 
 
 Ante fallo durante el ejercicio se reconecta la NIC primero. Se comprueba consola, DNS, hora, red y replicación antes de tocar FSMO. Se guardan DNS de cliente y ambos DC, GPO y ACL. Para retirar DC02, usar despromoción normal, revisar dependencias, registros DNS, miembros y metadatos. No se elimina manualmente la VM como sustituto de la despromoción. Core es ampliación solo cuando la administración remota se demuestra. La consola se reserva para instalación y emergencia.
 
-## 6. Fuentes y uso de IA
+## 6. Fuentes
 
-Microsoft, Windows Server 2025, consultadas el 01/12/2026. [Instalación de AD DS](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-) · [DC adicionales y FSMO](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers) · [DCDiag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag). IA según el [README](../README.md).
+Microsoft, Windows Server 2025, consultadas el 01/12/2026. [Instalación de AD DS](https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-) · [DC adicionales y FSMO](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers) · [DCDiag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag).

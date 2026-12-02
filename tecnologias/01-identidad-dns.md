@@ -10,4 +10,4 @@
 
 **Retorno.** Consola, copia compatible con AD, registro DNS previo y comprobación del canal seguro tras una reversión.
 
-**Fuentes.** Microsoft Windows Server 2025 y Kerberos, consultadas el 01/12/2026. [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) · [Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview). IA según el [README](../README.md).
+**Fuentes.** Microsoft Windows Server 2025 y Kerberos, consultadas el 01/12/2026. [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) · [Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview).

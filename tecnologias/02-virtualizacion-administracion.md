@@ -10,4 +10,4 @@
 
 **Retorno.** Mantener consola y configuración anterior de firewall y WinRM. Restaurar ámbitos y servicios si se rompe el acceso. Tras reponer el acceso, confirmar cuenta y nombre del destino.
 
-**Fuentes.** Microsoft Windows Server 2025, consultadas el 01/12/2026. [Server Core](https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core) · [Windows Admin Center](https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview) · [PowerShell Remoting](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security). IA según el [README](../README.md).
+**Fuentes.** Microsoft Windows Server 2025, consultadas el 01/12/2026. [Server Core](https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core) · [Windows Admin Center](https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview) · [PowerShell Remoting](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security).

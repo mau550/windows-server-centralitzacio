@@ -18,6 +18,6 @@ El proyecto amplía el laboratorio `iso29.lan` para centralizar identidades, per
 
 **Estados.** Histórico indica una prueba fechada del laboratorio de partida. Ejecutado indica una prueba nueva respaldada por su resultado. Simulado indica una interrupción deliberada en VMs, con medición real. Pendiente identifica pruebas sin resultado. N/C requiere justificar la limitación y acordar la alternativa con el profesorado.
 
-**Uso de IA.** Codex intervino en el análisis del enunciado, la investigación en fuentes oficiales, la redacción, la preparación de scripts y la comprobación técnica desde el entorno disponible. Las evidencias de la actividad anterior se atribuyen a ese laboratorio. La demostración y la defensa exigidas en clase son individuales.
+Las evidencias de la actividad anterior se atribuyen a ese laboratorio. La demostración y la defensa exigidas en clase son individuales.
 
 **Evidencias publicadas.** Los identificadores de la cuenta administrativa y del cliente Debian se han seudonimizado.

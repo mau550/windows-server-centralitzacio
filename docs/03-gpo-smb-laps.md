@@ -42,9 +42,9 @@ Ver el [índice E03](../evidencies/03/README.md) para el estado de las pruebas n
 
 Guardar vínculos y filtrado, respaldar GPO, exportar `Get-SmbShareAccess` y guardar ACL NTFS con `icacls /save` en ubicación privada. Desvincular primero la GPO del piloto y revertir de forma explícita los ajustes que persistan. Si un recurso se revierte, recuperar las ACL en la ruta correspondiente y recrear los permisos SMB anteriores. Ante un fallo de LAPS mantener la consola abierta, verificar la credencial recuperable y retirar delegaciones sobrantes solo tras probar la vuelta atrás. La contraseña actual seguirá vigente hasta otra rotación o cambio controlado. Desvincular LAPS deja de aplicar la política. Un DC con SMB añade exposición, aceptada aquí por dimensionamiento de laboratorio.
 
-## 6. Fuentes y uso de IA
+## 6. Fuentes
 
-Microsoft, Windows Server 2025 y Windows 11, consultadas el 01/12/2026. [Windows LAPS con AD](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory) · [Ajustes de LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings) · [SMB y características](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions) · [gpresult](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult). IA según el [README](../README.md).
+Microsoft, Windows Server 2025 y Windows 11, consultadas el 01/12/2026. [Windows LAPS con AD](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory) · [Ajustes de LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings) · [SMB y características](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions) · [gpresult](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult).
 
 ## Anexo reproducible de permisos SMB
 

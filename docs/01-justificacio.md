@@ -34,6 +34,6 @@ La edición y compilación históricas se acreditan en [E01](../evidencies/01/RE
 
 El punto de retorno inicial y el acceso por consola están descritos en la auditoría. Un cambio de edición, de licencia o de modalidad se planifica como una migración independiente. No se convierte la copia del laboratorio en producción.
 
-## 6. Fuentes y uso de IA
+## 6. Fuentes
 
-Microsoft, Windows Server 2025, consultado el 01/12/2026. [Comparación de ediciones](https://learn.microsoft.com/en-us/windows-server/get-started/editions-comparison?view=windows-server-2025) · [Licenciamiento](https://www.microsoft.com/en-us/licensing/product-licensing/windows-server) · [Requisitos de hardware](https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements). IA según el [README](../README.md).
+Microsoft, Windows Server 2025, consultado el 01/12/2026. [Comparación de ediciones](https://learn.microsoft.com/en-us/windows-server/get-started/editions-comparison?view=windows-server-2025) · [Licenciamiento](https://www.microsoft.com/en-us/licensing/product-licensing/windows-server) · [Requisitos de hardware](https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements).

@@ -32,6 +32,6 @@ Validar con `Get-ADOrganizationalUnit`, `Get-ADGroupMember`, `Get-ADComputer`, r
 
 Exportar GPO, ACL y pertenencias relevantes antes de mover objetos. Registrar el DN de origen. Revertir el movimiento y renovar sesión o directivas. Mantener el contenedor antiguo hasta verificar el alcance. Una réplica adicional en el mismo anfitrión cubre fallos de invitado. El anfitrión y el almacenamiento siguen siendo puntos comunes de fallo. En producción, el servicio de archivos se alojaría en un servidor miembro para reducir exposición del DC.
 
-## 6. Fuentes y uso de IA
+## 6. Fuentes
 
-Microsoft, Windows Server 2025 y AD DS, consultado el 01/12/2026. [Diseño de AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/ad-ds-design-and-planning) · [Grupos de seguridad de AD](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups). IA según el [README](../README.md).
+Microsoft, Windows Server 2025 y AD DS, consultado el 01/12/2026. [Diseño de AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/ad-ds-design-and-planning) · [Grupos de seguridad de AD](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups).

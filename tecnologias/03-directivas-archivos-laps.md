@@ -10,4 +10,4 @@
 
 **Retorno.** Copia de GPO y ACL, desvinculación, restauración de permisos y comprobación de cuenta de emergencia antes de retirar cambios de LAPS.
 
-**Fuentes.** Microsoft Windows Server 2025 y Windows 11, consultadas el 01/12/2026. [Group Policy](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) · [SMB](https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview) · [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview). IA según el [README](../README.md).
+**Fuentes.** Microsoft Windows Server 2025 y Windows 11, consultadas el 01/12/2026. [Group Policy](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) · [SMB](https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview) · [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview).

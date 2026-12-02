@@ -10,4 +10,4 @@
 
 **Retorno.** Volver al ámbito piloto y a las políticas respaldadas. Apagar la VM recuperada y dejarla aislada. Revisar la integridad y permisos de las copias.
 
-**Fuentes.** Consultadas el 01/12/2026. [Microsoft SCT](https://learn.microsoft.com/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10) · [CIS Windows Server 2025](https://www.cisecurity.org/benchmark/microsoft_windows_server) · [Guía Microsoft de recuperación del bosque](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-guide/ad-forest-recovery-procedures). IA según el [README](../README.md).
+**Fuentes.** Consultadas el 01/12/2026. [Microsoft SCT](https://learn.microsoft.com/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10) · [CIS Windows Server 2025](https://www.cisecurity.org/benchmark/microsoft_windows_server) · [Guía Microsoft de recuperación del bosque](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-guide/ad-forest-recovery-procedures).

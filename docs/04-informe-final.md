@@ -51,7 +51,9 @@ Para fallos tras hardening, recuperar consola, desvincular política piloto, res
 
 ## 6. Fuentes y uso de IA
 
-Consultadas el 01/12/2026. Microsoft, [baseline Server 2025 v2602](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/security-baseline-for-windows-server-2025-version-2602/4496468), [SCT y baseline 25H2](https://learn.microsoft.com/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10) y [WHfB y confianza Kerberos en la nube](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust). CIS, [Windows Server 2025 v2.1.1](https://www.cisecurity.org/benchmark/microsoft_windows_server). IA según el [README](../README.md).
+Consultadas el 01/12/2026. Microsoft, [baseline Server 2025 v2602](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/security-baseline-for-windows-server-2025-version-2602/4496468), [SCT y baseline 25H2](https://learn.microsoft.com/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10) y [WHfB y confianza Kerberos en la nube](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust). CIS, [Windows Server 2025 v2.1.1](https://www.cisecurity.org/benchmark/microsoft_windows_server).
+
+**Uso de IA.** Codex se utilizó para analizar el enunciado, consultar fuentes, redactar, preparar scripts y apoyar la verificación técnica.
 
 ## Anexo de auditoría reproducible
 
