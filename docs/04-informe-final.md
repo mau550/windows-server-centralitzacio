@@ -49,11 +49,9 @@ El extra WHfB se registra como N/C en el laboratorio documentado, donde no const
 
 Para fallos tras hardening, recuperar consola, desvincular política piloto, restaurar configuración desde la copia correspondiente y volver a probar DNS, tickets, SMB, GPO e inicio de sesión. Supervisar eventos y reiniciar únicamente si el ajuste lo requiere. Probar el cambio por tipo de equipo. La disponibilidad de red, almacenamiento y anfitrión condiciona la redundancia. La copia IFM histórica acredita preparación de medios de instalación. El procedimiento de recuperación utiliza copias compatibles con AD.
 
-## 6. Fuentes y uso de IA
+## 6. Fuentes
 
 Consultadas el 01/12/2026. Microsoft, [baseline Server 2025 v2602](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/security-baseline-for-windows-server-2025-version-2602/4496468), [SCT y baseline 25H2](https://learn.microsoft.com/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10) y [WHfB y confianza Kerberos en la nube](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust). CIS, [Windows Server 2025 v2.1.1](https://www.cisecurity.org/benchmark/microsoft_windows_server).
-
-**Uso de IA.** Codex se utilizó para analizar el enunciado, consultar fuentes, redactar, preparar scripts y apoyar la verificación técnica.
 
 ## Anexo de auditoría reproducible
 
