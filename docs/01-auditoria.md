@@ -1,16 +1,16 @@
 # Entrega 1 · Auditoría del laboratorio
 
-## 1. Necesidad y resultado esperado
+## 1. Qué se revisó antes de tocar el dominio
 
-Confirmar qué estaba instalado, localizar dependencias y establecer un punto de retorno antes de cambiar el DNS, los roles o AD DS.
+Antes de tocar el DNS o añadir un controlador, se revisaron las direcciones, los roles y la versión de Windows de los equipos que ya estaban en el dominio. Esa revisión sirvió para fijar el punto de partida y preparar la vuelta atrás.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Compatibilidad de los clientes
 
 Windows 11 Pro, Enterprise y Education admiten la unión a AD DS, incluidas variantes compatibles como Pro Education y Pro for Workstations. Home carece de unión tradicional. Para un equipo Home autorizado se pueden usar SMB con credenciales corporativas y permisos por grupo desde la LAN, o un servicio web/VDI gestionado. Se verifica la compatibilidad con la firma, se evita persistir credenciales y se mantiene SMB fuera de Internet.
 
 Debian puede descubrir el dominio con realmd y usar adcli para la unión y SSSD para identidad, Kerberos, NSS y PAM. Winbind es una alternativa de Samba cuando interesa especialmente integrar un servidor de archivos Samba. macOS puede vincularse mediante Utilidad de Directorios y configurar el login según el conector de AD. Finder puede abrir SMB con una identidad autorizada incluso sin vinculación. Los tres aspectos se evalúan por separado: inicio de sesión, acceso a archivos y administración. Una GPO de Windows no transforma Debian o macOS en clientes Windows administrados. SSSD puede interpretar determinadas reglas AD de acceso. Para aplicar configuración general se emplean herramientas propias como Ansible o MDM.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Inventario inicial
 
 | Activo | Resultado documentado el 22/11/2026 |
 |---|---|
@@ -21,9 +21,9 @@ Debian puede descubrir el dominio con realmd y usar adcli para la unión y SSSD 
 
 Antes de cambiar más elementos se registra el estado desde los invitados. Windows 11 Pro 23H2 terminó el soporte en noviembre de 2025. Se limita al laboratorio aislado y se propone 25H2 para las pruebas que requieran una versión mantenida, previa comprobación de compatibilidad y respaldo.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Comprobaciones de red y DNS
 
-Desde cliente y servidor se usan `Get-NetIPConfiguration`, `Get-DnsClientServerAddress`, `Get-Date` y `w32tm /query /status`. Desde el cliente se validan `Test-NetConnection 192.168.29.13 -Port 53`, `Resolve-DnsName srv-dc.iso29.lan -Server 192.168.29.13` y `Resolve-DnsName _ldap._tcp.dc._msdcs.iso29.lan -Type SRV -Server 192.168.29.13`. Una consulta de un nombre inexistente a ese mismo servidor debe devolver NXDOMAIN. El histórico acredita conectividad y resolución en su fecha. El [índice E01](../evidencies/01/README.md) recoge también la comprobación actual disponible.
+Desde cliente y servidor se usan `Get-NetIPConfiguration`, `Get-DnsClientServerAddress`, `Get-Date` y `w32tm /query /status`. Desde el cliente se validan `Test-NetConnection 192.168.29.13 -Port 53`, `Resolve-DnsName srv-dc.iso29.lan -Server 192.168.29.13` y `Resolve-DnsName _ldap._tcp.dc._msdcs.iso29.lan -Type SRV -Server 192.168.29.13`. Una consulta de un nombre inexistente a ese mismo servidor debe devolver NXDOMAIN. La prueba de VirtualBox confirmó la resolución de A y SRV desde CLI-WIN11 y la conexión al puerto TCP/389. La consulta de un nombre inexistente devolvió NXDOMAIN. [Comprobación de DNS](../evidencies/01/2026-12-01-virtualbox-dns.txt)
 
 ## 5. Retorno, riesgos y limitaciones
 

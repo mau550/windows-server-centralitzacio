@@ -1,16 +1,16 @@
 # Entrega 4 · Seguridad, auditoría y recuperación
 
-## 1. Necesidad y resultado esperado
+## 1. Servicios que deben seguir operativos
 
-La dirección necesita proteger la infraestructura sin romper autenticación, DNS ni acceso a archivos. Cada ajuste debe tener beneficio, prueba antes/después y vuelta atrás.
+El dominio sigue dependiendo de DNS, Kerberos y SMB después de aplicar una directiva. Por eso se probaron los cambios en el equipo piloto y se guardó su configuración previa.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Líneas base y métodos de autenticación
 
 Microsoft publica líneas base de configuración y ofrece Security Compliance Toolkit (SCT) para comparar y preparar directivas. CIS publica Benchmarks consensuados. Se elige el perfil DC de Windows Server 2025 para los controladores, perfil Member Server para un futuro servidor de archivos unido y perfil propio de Windows 11 coincidente con la versión para clientes. Referencias fijadas: Microsoft Windows Server 2025 v2602, Microsoft Windows 11 25H2 para un cliente actualizado y CIS Microsoft Windows Server 2025 v2.1.1 con Nivel 1 como punto de partida. Para CIS Nivel 2 se evalúan dependencias antes de aplicar controles más restrictivos. La comprobación de unos controles concretos no certifica conformidad con un benchmark completo.
 
 Un TPM protege claves y permite vincularlas al dispositivo. Los certificados enlazan una clave pública con una identidad o servicio según una cadena de confianza. MFA combina factores, por ejemplo dispositivo y verificación mediante PIN o biometría en un mecanismo de clave. Windows Hello local permite configurar credenciales de inicio de sesión en un dispositivo. Windows Hello for Business (WHfB) registra una clave empresarial asociada a usuario y dispositivo. Un PIN Hello permanece ligado al dispositivo. El modelo elegido para estudiar es **confianza Kerberos en la nube**: tenant Microsoft Entra, identidades sincronizadas, dispositivo Entra joined o hybrid joined compatible, DC de escritura actualizados, objeto Microsoft Entra Kerberos y provisión con MFA. El modelo evita desplegar PKI para esa confianza. La prueba local de Hello no acredita WHfB ni inicio de sesión de AD con una credencial empresarial.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Riesgos y controles que se pueden probar
 
 | Control propuesto | Riesgo de aplicar sin piloto | Decisión de prueba |
 |---|---|---|
@@ -23,12 +23,12 @@ Un TPM protege claves y permite vincularlas al dispositivo. Los certificados enl
 
 Guardar `gpresult`, informe GPMC y copia GPO, configuración efectiva de SMB y firewall, y salida de `auditpol /get /category:*`. Separar cambios según rol. Comparar informes usando Policy Analyzer de SCT y activar solo controles seleccionados tras revisión. Documentar GPO, ámbito, responsable, resultado previsto y criterio de reversión. Se recomienda registrar eventos 4624/4625 (inicio correcto/fallido), 4740 (bloqueo), 4768/4769 (Kerberos) y 5140/5145 (SMB, con subcategorías apropiadas). Filtrar por intervalo, equipo y cuenta ficticia. Un código de resultado se interpreta junto con el contexto del intento.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Resultados de auditoría, Hello, copia y PKI
 
-- **Flujo normal tras el piloto:** SRV y DNS en ambos DC, inicio de sesión, ticket, acceso permitido/denegado a SMB, actualización de GPO y administración remota cuando se usa.
-- **Prueba negativa:** contraseña incorrecta de cuenta desechable y recurso ajeno. Contrastar dónde se registra el evento, hora, subcategoría y resultado. Guardar evidencia recortada.
-- **Hello local:** en cliente compatible y mantenido, comprobar `Get-Tpm`, crear o usar una cuenta local ficticia, Configuración → Cuentas → Opciones de inicio de sesión → PIN de Windows Hello. Bloquear y desbloquear con el PIN. Conservar la contraseña por separado. Aportar evidencia del método seleccionado y sesión recuperada. La prueba se registra como realizada solo si el desbloqueo se observa.
-- **Copia y restauración:** seguir [la prueba aislada](04-restauracion.md). Guardar hora, versión de copia, objeto recuperado, hash y tiempo observado.
+- Los clientes localizaron el dominio por DNS, obtuvieron tickets y recibieron los permisos SMB previstos. La actualización de GPO y la administración remota se comprobaron en la [entrega 3](../evidencies/03/README.md).
+- La prueba de bloqueo usó una cuenta ficticia. El DC registró el evento 4740. También se comprobó el acceso denegado a un recurso de otro departamento. [Registro del bloqueo](../evidencies/04/2026-12-01-virtualbox-auditoria-bloqueo.txt)
+- Se comprobó el TPM virtual y se verificó el desbloqueo de CLI-WIN11-02 con el PIN de una cuenta local. [Captura del desbloqueo](../evidencies/04/2026-12-01-hello-desbloqueado.png)
+- La restauración recuperó el archivo testigo en una VM aislada. Al compararlo con el original, coincidieron el hash y los permisos. [Prueba de restauración](04-restauracion.md)
 
 **PKI de laboratorio.** AD CS emitió en CA-ISO29, una VM en grupo de trabajo en la red de pruebas `172.30.29.0/24`, un certificado de servidor para `servicio-pki.iso29.lan` firmado por `ISO29-LAB-ROOT`. La prueba verificó la cadena, el nombre DNS, el uso TLS de servidor y la firma de ambas listas de revocación. OpenSSL aceptó el certificado con la CRL inicial y devolvió el error 23, certificado revocado, con la CRL posterior. El ensayo cubre revocación con CRL suministradas localmente. [Emisión](../evidencies/04/2026-12-01-pki/pki-emision.txt) · [Validación](../evidencies/04/2026-12-01-pki/validacion.txt)
 
@@ -43,7 +43,7 @@ Guardar `gpresult`, informe GPMC y copia GPO, configuración efectiva de SMB y f
 
 El mínimo de contraseña coincide en 14 caracteres. El umbral del laboratorio es de 5 fallos frente a los 3 de la referencia. La auditoría de autenticación Kerberos y de gestión de usuarios cubre éxitos, mientras la referencia incluye éxitos y fallos. Las filas sin valor explícito requieren consultar el valor predeterminado o efectivo del servicio. La evaluación registró el estado observado sin aplicar la línea base. [Transcripción](../evidencies/04/2026-12-01-sct/sct-audit.txt) · [Comparación completa](../evidencies/04/2026-12-01-sct/comparacion.csv)
 
-El extra WHfB se registra como N/C en el laboratorio documentado, donde no consta un tenant con identidades sincronizadas y Microsoft Entra Kerberos. Como alternativa para el profesorado se propone demostrar el PIN de Hello local en un cliente aislado y explicar el flujo empresarial. Si el centro ofrece un tenant de pruebas, se puede demostrar el modelo empresarial desde un equipo híbrido y verificar un ticket Kerberos para un recurso interno. El [índice E04](../evidencies/04/README.md) reúne las evidencias de la entrega.
+La prueba de Hello se hizo con una cuenta local. Para probar WHfB empresarial haría falta un tenant con identidades sincronizadas y Microsoft Entra Kerberos. El laboratorio carecía de esa infraestructura. [Evidencias de la entrega 4](../evidencies/04/README.md)
 
 ## 5. Retorno, riesgos y limitaciones
 

@@ -1,18 +1,18 @@
 # Entrega 3 · GPO, archivos y credenciales locales
 
-## 1. Necesidad y resultado esperado
+## 1. Qué se prueba primero en el piloto
 
-Centralizar tres ajustes de cliente, proteger archivos de cada área y poder recuperar la administración local mediante una cuenta controlada.
+CLI-WIN11-02 fue el equipo piloto para el bloqueo por inactividad, el firewall y LAPS. CLI-WIN11 quedó fuera de esa OU para comparar qué directivas recibía cada equipo.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Alcance de las directivas y los permisos
 
 La GPO se vincula a sitio, dominio u OU. La precedencia ordinaria sigue local, sitio, dominio y OU. También cuentan orden de vínculo, herencia bloqueada, vínculos forzados, acceso de lectura/aplicación, filtros WMI y separación de usuario/equipo. La ubicación del objeto importa. Las tres políticas de equipo se prueban primero en `OU=Piloto`, con otro cliente fuera como control. Los permisos SMB determinan quién entra por red y los NTFS lo que puede hacer en cada ruta. En acceso por red se cumplen ambas capas. En la consola local solo interviene NTFS.
 
 Windows LAPS cambia credenciales locales para que no se reutilicen entre equipos. La escritura la hace la cuenta de equipo, y se restringen lectura y descifrado por separado. En AD, el cifrado requiere un nivel funcional mínimo de 2016. El esquema se amplía una sola vez. En Server 2025 se usa Windows LAPS integrado. Se verifica compatibilidad y actualizaciones del cliente antes de aplicar.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Configuración de GPO, SMB y LAPS
 
-Existe una GPO histórica de bloqueo de pantalla de usuario. Para el piloto se proponen tres GPO de equipo independientes.
+Ya existía una GPO de usuario para bloquear la pantalla. En el piloto se aplicaron estas tres directivas de equipo.
 
 | GPO | Ajuste y ámbito |
 |---|---|
@@ -26,7 +26,7 @@ En el dominio, revisar privilegios, ejecutar `Update-LapsADSchema`, comprobar `F
 
 Para SMB, crear un recurso por departamento. En la capa SMB conceder Change a `DL-SMB-<Depto>-RW`, Read a `DL-SMB-<Depto>-RO` y Full a administradores del servidor. En NTFS, conceder Modify, ReadAndExecute y FullControl respectivamente. Conservar SYSTEM y administradores y revisar herencia. No se asigna acceso amplio a `Everyone`. Preferir grupo sin permiso frente a denegación explícita, salvo requisito. Habilitar cifrado en los recursos de prueba si todos los clientes lo soportan. Los grupos globales departamentales se anidan en el grupo RW de su departamento. Usar cuentas sin privilegios para verificar.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Resultados en el piloto y el equipo de control
 
 | Prueba | Resultado esperado y evidencia |
 |---|---|
@@ -36,7 +36,7 @@ Para SMB, crear un recurso por departamento. En la capa SMB conceder Change a `D
 | LAPS delegado | Usar `Get-LapsADPassword -Identity CLI-WIN11-02` pasando la salida directamente a `Select-Object ComputerName,Account,PasswordUpdateTime,ExpirationTimestamp,DecryptionStatus`. La cuenta autorizada obtiene estado correcto y la cuenta normal carece de acceso útil. No incluir vistas con el valor devuelto. |
 | LAPS rotación | Ejecutar `Reset-LapsPassword` desde consola administrativa del piloto y comparar marcas temporales tras replicación. Comprobar el registro `Microsoft-Windows-LAPS/Operational` y la función de la cuenta de emergencia. |
 
-Ver el [índice E03](../evidencies/03/README.md) para el estado de las pruebas nuevas. La GPO histórica es una referencia del punto de partida.
+`gpresult` mostró las tres directivas en CLI-WIN11-02 y se observó el bloqueo por inactividad. En CLI-WIN11 no aparecieron los ajustes piloto de inactividad y LAPS. [Prueba del piloto](../evidencies/03/2026-12-01-virtualbox-gpo-piloto.txt) · [Equipo de control](../evidencies/03/2026-12-01-virtualbox-gpo-control.txt)
 
 ## 5. Retorno, riesgos y limitaciones
 

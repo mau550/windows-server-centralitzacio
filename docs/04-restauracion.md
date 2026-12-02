@@ -1,14 +1,14 @@
 # Entrega 4 · Copia y restauración
 
-## 1. Necesidad y resultado esperado
+## 1. Qué se pretende recuperar
 
-Recuperar un archivo de prueba y conservar una vía compatible con Microsoft para recuperar el servidor crítico y AD DS sin interferir con el dominio activo.
+La prueba consistió en recuperar un archivo de SRV-DC en una VM sin red. La copia incluía también los volúmenes críticos y el estado del sistema del controlador.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Copia de estado, BMR y réplica
 
 Windows Server Backup permite copia de estado y volúmenes críticos mediante VSS. Una copia de estado recupera componentes del sistema en un contexto compatible. Para migrar a hardware o instalación distinta se prepara BMR con volúmenes críticos. Una copia del hipervisor ayuda a conservar un laboratorio, pero se usan procedimientos compatibles con AD para restaurar DC. Una copia IFM permite preparar medios de instalación de un DC adicional. Una réplica refleja cambios, incluidos errores y borrados.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Preparación de la copia y el entorno aislado
 
 El histórico acredita un trabajo programado de copia IFM. Se propone una copia normal con Windows Server Backup en volumen dedicado excluido de la selección de origen. Se conserva una segunda copia protegida en NAS o medio independiente, con acceso limitado y test periódico. Objetivos del ejercicio: RPO máximo 24 horas con copia diaria y RTO objetivo 60 minutos para el archivo. El tiempo real se mide durante la prueba.
 
@@ -18,11 +18,11 @@ El histórico acredita un trabajo programado de copia IFM. Se propone una copia 
 4. En la copia aislada, recuperar el testigo a una ruta alternativa. Usar el identificador de `wbadmin get versions`: `wbadmin start recovery -version:<identificador> -itemType:File -items:C:\PruebaRecuperacion\testigo.txt -backupTarget:E: -recoveryTarget:C:\Restaurado -overwrite:CreateCopy`. Comparar longitud, hash, permisos y contenido. Conservar solo datos ficticios en las evidencias.
 5. Si se ensaya AD completo, seguir la guía de recuperación de bosque. Un BMR puede requerir restauración autoritativa de SYSVOL según el punto de recuperación y estrategia. Validar AD DS, DNS, DNS SRV, SYSVOL, NETLOGON y consulta de objeto conocido. Mantener el DC recuperado aislado durante todo el ensayo.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Recuperación del archivo testigo
 
 Registrar fecha y hora, versión de copia, dispositivo destino, aislamiento, prueba previa de ausencia en destino, resultado de `wbadmin`, comparación de hashes y duración. Una recuperación de archivo demuestra la recuperación del objeto. La recuperación de AD requiere también verificar el directorio y SYSVOL. El estado actual figura en [E04](../evidencies/04/README.md).
 
-En VirtualBox se usó W: porque E: correspondía a una unidad óptica. La copia de volúmenes críticos y estado del sistema tomó 288,6 s. El clon `SRV-DC-RECUP` arrancó con copias independientes de ambos VDI y todas sus NIC deshabilitadas. `wbadmin` recuperó `C:\Restaurado\testigo.txt` en 11,6 s con los mismos 65 bytes, SHA-256 y ACL. El ensayo cubre recuperación de archivos. [Copia](../evidencies/04/2026-12-01-virtualbox-windows-server-backup.txt) · [Restauración](../evidencies/04/2026-12-01-virtualbox-restauracion.txt)
+En la prueba de VirtualBox se usó W: como destino de la copia. La letra E: estaba asignada a la unidad óptica. La copia de volúmenes críticos y estado del sistema tomó 288,6 s. El clon `SRV-DC-RECUP` arrancó con copias independientes de ambos VDI y todas sus NIC deshabilitadas. `wbadmin` recuperó `C:\Restaurado\testigo.txt` en 11,6 s con los mismos 65 bytes, SHA-256 y ACL. El ensayo cubre recuperación de archivos. [Copia](../evidencies/04/2026-12-01-virtualbox-windows-server-backup.txt) · [Restauración](../evidencies/04/2026-12-01-virtualbox-restauracion.txt)
 
 ## 5. Retorno, riesgos y limitaciones
 

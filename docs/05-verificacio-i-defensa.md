@@ -34,4 +34,4 @@ La restauración ejecutada cubre archivos. La recuperación integral de AD DS y 
 | Se pierde un DC | Fallo de NIC o servicio | Ver SRV directa al otro DC, localizador, ticket nuevo y SMB. Reconectar y comprobar replicación. |
 | Archivo borrado | Hay una copia anterior al borrado | Confirmar versión, recuperar hacia ruta alternativa y comparar hash y permisos antes de devolverlo. |
 
-Guion de exposición: necesidad de la empresa → diagrama → identidad y permiso efectivo → prueba con alcance y resultado → retorno → limitaciones. Para cada resultado, indicar equipo, fecha y si corresponde a la práctica anterior, a ejecución nueva o a una prueba pendiente.
+Para la defensa, empieza por el diagrama y elige una prueba concreta, como el acceso de SAT a su carpeta. Enseña qué cuenta y equipo se usaron, compara el acceso permitido con el denegado y explica cómo se volvería a la configuración anterior.

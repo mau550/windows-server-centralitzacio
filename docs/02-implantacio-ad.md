@@ -1,10 +1,10 @@
 # Entrega 2 · Dominio y autenticación
 
-## 1. Necesidad y resultado esperado
+## 1. Cuentas y acceso al dominio
 
-Cada persona inicia sesión con una identidad corporativa. Los equipos confían en el dominio y el acceso a los servicios depende de sus grupos.
+Las cuentas se gestionan en SRV-DC. Una vez unidos los clientes, los usuarios pueden iniciar sesión con su cuenta del dominio y los grupos determinan a qué carpetas tienen acceso.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Cómo se autentican los equipos y usuarios
 
 | Concepto | Aplicación |
 |---|---|
@@ -21,7 +21,7 @@ Cada persona inicia sesión con una identidad corporativa. Los equipos confían 
 
 La propuesta de cuenta de dominio fija mínimo 14 caracteres, historial 24, complejidad activa, almacenamiento reversible desactivado y bloqueo tras 5 intentos durante 15 minutos con ventana de 15. La configuración previa de 10 caracteres no se presenta como el nuevo resultado. El mínimo no elimina reutilización externa, contraseñas predecibles o phishing. El bloqueo reduce intentos continuos y puede facilitar denegación de servicio. Se prueba con cuenta ficticia prescindible y acceso administrativo de emergencia comprobado. MFA en accesos que lo soporten, separación de privilegios, LAPS y observación de eventos completan el control. Una política granular se aplica por usuario o grupo global, no por una OU.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Implantación en el laboratorio existente
 
 El 22/11 ya existían el dominio `iso29.lan`, AD DS/DNS en `srv-dc` y la unión de `cli-win11`. Se conserva ese bosque. La instalación original dejó constancia de la IP y del cambio al DNS propio. El procedimiento histórico fue instalar el rol y ejecutar `Install-ADDSForest -DomainName iso29.lan -DomainNetbiosName ISO29 -InstallDns` tras comprobar el estado inicial. La contraseña DSRM se facilita como secreto interactivo. Si AD ya está desplegado, se empieza en la comprobación de salud y no se vuelve a crear el bosque.
 
@@ -30,7 +30,7 @@ El 22/11 ya existían el dominio `iso29.lan`, AD DS/DNS en `srv-dc` y la unión 
 3. En el cliente nuevo, comprobar edición, IP, DNS y hora contra el DC. Unirlo desde consola elevada con `Add-Computer -DomainName iso29.lan -OUPath 'OU=Piloto,OU=Equipos,OU=Empresa,DC=iso29,DC=lan' -Credential (Get-Credential) -Restart`. Usar una cuenta delegada si está disponible y comprobar el acceso local de emergencia.
 4. Capturar `Get-ADDefaultDomainPasswordPolicy` antes de cambiarla. Con un administrador alternativo verificado, aplicar la propuesta con `Set-ADDefaultDomainPasswordPolicy -Identity iso29.lan -MinPasswordLength 14 -PasswordHistoryCount 24 -ComplexityEnabled $true -ReversibleEncryptionEnabled $false -LockoutThreshold 5 -LockoutDuration (New-TimeSpan -Minutes 15) -LockoutObservationWindow (New-TimeSpan -Minutes 15)`. Verificar el valor efectivo y posibles PSO. Documentar la política del dominio en su GPO de ámbito de dominio y evitar configuraciones contradictorias.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Comprobaciones en Windows y Debian
 
 | Prueba | Criterio observable |
 |---|---|
@@ -40,9 +40,9 @@ El 22/11 ya existían el dominio `iso29.lan`, AD DS/DNS en `srv-dc` y la unión 
 | Contraseña y bloqueo | Probar contraseña rechazada y bloquear únicamente la cuenta ficticia desechable. Contrastar `Search-ADAccount -LockedOut`, evento 4740 y desbloqueo controlado. |
 | Autorización | Una cuenta autenticada con TGT puede recibir acceso denegado en la carpeta de otro departamento. Contrastar con los permisos efectivos del recurso. |
 
-[E02](../evidencies/02/README.md) distingue lo acreditado por el laboratorio anterior y la ejecución nueva. La unión histórica de un cliente no demuestra dos clientes ni dos inicios de sesión.
+CLI-WIN11 ya estaba unido al dominio. En esta práctica también se unió CLI-WIN11-02 a la OU Piloto y se comprobaron los inicios de sesión de SAT y Comercial. [Evidencias de los clientes](../evidencies/02/README.md)
 
-**Ampliación Debian.** Con DNS interno y hora sincronizada, instalar `realmd sssd-ad sssd-tools adcli libnss-sss libpam-sss krb5-user smbclient`. Ejecutar `realm discover iso29.lan`, `realm join -U CUENTA_DELEGADA iso29.lan`, restringir acceso con `realm deny --all` y permitir el grupo elegido con `realm permit -g 'gg-sat@iso29.lan'`. Comprobar `realm list`, `id nvidal@iso29.lan`, `kinit`, `klist` y acceso SMB con nombre DNS. Mantener cuenta local y verificar un miembro autorizado y otro denegado. En Windows, el vínculo de equipo y GPO se integran de forma nativa. En Debian, SSSD conecta identidades con PAM/NSS y el resto de gestión depende de herramientas Linux. El valor de la prueba es reutilizar identidades sin crear cuentas locales paralelas.
+**Ampliación Debian.** Con DNS interno y hora sincronizada, instalar `realmd sssd-ad sssd-tools adcli libnss-sss libpam-sss krb5-user smbclient`. Ejecutar `realm discover iso29.lan`, `realm join -U CUENTA_DELEGADA iso29.lan`, restringir acceso con `realm deny --all` y permitir el grupo elegido con `realm permit -g 'gg-sat@iso29.lan'`. Comprobar `realm list`, `id nvidal@iso29.lan`, `kinit`, `klist` y acceso SMB con nombre DNS. Mantener cuenta local y verificar un miembro autorizado y otro denegado.
 
 El 02/12/2026 se ejecutó en VirtualBox con Debian 13 en `lan-iso`. Se completó GRUB en el disco original, se instaló el metapaquete `sssd` y se unió `DEBIAN-ISO29` a `iso29.lan` con `realm join --client-software=sssd --membership-software=samba`. Se eligió Samba para inscribir el equipo tras un fallo de `adcli` al cambiar la contraseña de su cuenta. `adcli testjoin` validó después el vínculo. Nora Vidal inició una sesión local mediante PAM con el grupo `GG-SAT`, recibió un ticket CIFS y listó el recurso SAT. El servidor denegó a esa misma cuenta el acceso a Comercial. Aina Ferrer obtuvo un ticket Kerberos y la política local de Debian denegó su sesión. Los dos clientes Windows 11 usan la unión nativa y reciben directivas de equipo. En Debian, SSSD resolvió las mismas identidades y el acceso local se limitó con la política de realmd. [Registro de ejecución](../evidencies/02/2026-12-02-virtualbox-debian-dominio.txt) · [Informe técnico sobre el fallo de KPASSWD](https://lists.samba.org/archive/cifs-protocol/2024-December/004390.html)
 

@@ -1,10 +1,10 @@
 # Entrega 3 · DC02, replicación y continuidad
 
-## 1. Necesidad y resultado esperado
+## 1. Qué debe seguir funcionando si cae un DC
 
-El fallo reversible de un controlador debe permitir que un cliente siga descubriendo un DC y obtenga autenticación de dominio. El objetivo cubre AD DS y DNS. SMB sigue ligado a la VM que aloja los archivos.
+La prueba consistió en parar SRV-DC y comprobar si un cliente podía localizar DC02 y obtener un ticket nuevo. Las carpetas SMB estaban en SRV-DC, por lo que su disponibilidad se comprobó aparte.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Roles de AD y administración remota
 
 Un servidor miembro tiene una cuenta de equipo, pero no una réplica de AD DS. El segundo DC de escritura replica cambios del dominio, configuración, esquema y particiones DNS correspondientes. El RODC mantiene réplicas de directorio de solo lectura y limita el caché de credenciales. Resulta más apropiado para una ubicación con menor seguridad física. El catálogo global localiza objetos en el bosque y contiene una réplica parcial de otros dominios. SYSVOL se replica aparte mediante DFS Replication. Los cinco FSMO son maestro de esquema y nomenclatura, de bosque, y PDC Emulator, RID e infraestructura, de dominio. Se identifican con `netdom query fsmo`. Una interrupción breve no requiere confiscar roles.
 
@@ -15,7 +15,7 @@ Un servidor miembro tiene una cuenta de equipo, pero no una réplica de AD DS. E
 | Windows Admin Center | Puerta de enlace de administración web. Requiere instalación, certificados de confianza y conectividad hacia el servidor administrado. |
 | PowerShell / WinRM | Ejecución remota y automatización. Configurar WinRM si es necesario, firewall de administración y permisos. Dentro del dominio, usar FQDN y Kerberos. Evitar TrustedHosts con comodines. |
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Instalación y promoción de DC02
 
 El único DC documentado al inicio es SRV-DC (.13). La nueva VM DC02 se crea desde la ISO de evaluación oficial de Windows Server 2025, edición Standard Core, con 2 vCPU, 4 GiB, disco dinámico de 64 GiB y UEFI. Verificar `DISM /Online /Get-CurrentEdition`, `Get-ComputerInfo`, compilación, actualizaciones, nombre y hora. Usar SConfig y consola inicial, probar PowerShell remoto con una cuenta autorizada desde un cliente de administración y conservar la consola de emergencia.
 
@@ -24,7 +24,7 @@ El único DC documentado al inicio es SRV-DC (.13). La nueva VM DC02 se crea des
 3. Tras reiniciar, comprobar GC, DNS, registros y recursos SYSVOL/NETLOGON. Con replicación sana, configurar DNS cruzado con propio alternativo y poner .13/.22 en los clientes. Confirmar que no reciben resolutores públicos por DHCP. El PDC tiene una fuente horaria fiable cuando disponible. Los miembros usan la jerarquía del dominio tras unirse.
 4. El [script de DC02](../scripts/powershell/03-preparar-dc02.ps1) permite repetir los pasos desde la VM nueva. Validar primero con `-Accion Diagnostico` y comprobar el alcance de red con `-Accion ConfigurarRed -Interfaz Ethernet -WhatIf`, adaptando el alias real. Ejecutar `Unir` y `Promover` en etapas separadas tras sus comprobaciones. Registrar el resultado de la [comprobación de DC](../scripts/powershell/03-verificar-dc.ps1).
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Replicación y parada de SRV-DC
 
 1. Ejecutar `repadmin /replsummary`, `repadmin /showrepl`, `dcdiag /e /test:DNS`, `dcdiag /e /test:Advertising`, `w32tm /monitor` y resolver LDAP/Kerberos contra .13 y .22. El criterio es cero fallos de replicación y resultados coherentes con la topología. En una red aislada registrar por separado la limitación de los reenviadores externos.
 2. Crear un grupo desechable único con `New-ADGroup -GroupScope Global -Name REP-D1-PRUEBA -Server srv-dc.iso29.lan`. Consultarlo desde DC02 con `Get-ADGroup REP-D1-PRUEBA -Server dc02.iso29.lan` y comparar el ObjectGUID. Repetir con `REP-D2-PRUEBA` en sentido inverso. Anotar la hora de creación y de primera lectura en el otro controlador.

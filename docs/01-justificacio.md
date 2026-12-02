@@ -1,10 +1,10 @@
 # Entrega 1 · Justificación
 
-## 1. Necesidad y resultado esperado
+## 1. Qué se necesita en la sede
 
-Una única sede en Alcoi necesita altas y bajas centralizadas, permisos reproducibles por departamento y un plan de recuperación. Se conserva el laboratorio individual y se amplía progresivamente para que un cambio en el directorio, DNS o directivas tenga una comprobación y un procedimiento de retorno.
+En la sede de Alcoi interesa poder dar de alta a una persona en un solo sitio y asignarle acceso según su departamento. Se aprovechó el dominio del laboratorio anterior y se preparó una copia antes de ampliar AD, DNS y las directivas.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Servicios elegidos para el laboratorio
 
 | Componente | Función y decisión |
 |---|---|
@@ -20,15 +20,15 @@ Una única sede en Alcoi necesita altas y bajas centralizadas, permisos reproduc
 
 Standard y Datacenter incluyen AD DS, DNS, Hyper-V y gestión de archivos. Datacenter añade capacidades para infraestructuras de mayor densidad, como Storage Spaces Direct y software-defined networking. Los derechos se verifican con el contrato y el modelo aplicable. Bajo el licenciamiento completo por núcleos físicos, Standard concede típicamente dos entornos Windows Server y Datacenter virtualización ilimitada en el servidor licenciado, con las condiciones del contrato. Una instalación Evaluation aporta datos de edición y canal de evaluación. Los derechos del anfitrión y las CAL, si corresponden, se verifican por separado.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Ediciones y recursos de las máquinas
 
 Se conserva Windows Server 2025 Standard Evaluation con Desktop Experience en `srv-dc`. En el diseño se denomina **DC01** a su función y se mantiene el nombre DNS registrado para evitar renombrar un controlador existente. Se elige Standard evaluación y Server Core para la segunda VM, con 2 vCPU, 4 GiB y 64 GiB dinámicos. Desktop Experience facilita Server Manager y las primeras comprobaciones. Core reduce los componentes instalados y permite gestionar con PowerShell y RSAT. Se asigna la misma RAM inicial a ambos para comparar sin introducir otra variable.
 
 Recursos planificados para dos DC y dos clientes de 4 GiB cada uno: 16 GiB de invitados, 8 vCPU asignadas y 242 GiB de capacidad virtual máxima (50 + 64 + 64 + 64). Se reserva espacio aparte para copias. Son estimaciones de laboratorio. Conviene medir memoria en reposo y durante replicación y vigilar CPU y E/S antes de aumentar las VMs simultáneas. El mínimo del fabricante es un umbral de instalación, con requisitos adicionales según uso y virtualización.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Comparación de Server Core y Desktop Experience
 
-La edición y compilación históricas se acreditan en [E01](../evidencies/01/README.md). Las pruebas de conectividad y DNS están en la [auditoría](01-auditoria.md). Se considera válida la comparación de consumo cuando las VMs tienen versión, carga y memoria asignada comparables y se indica el hipervisor. Las asignaciones de memoria son una estimación, pendiente de esa medición.
+En VirtualBox, SRV-DC con Desktop Experience usó de media 1937 MiB de RAM y ocupó 15,54 GiB de disco en C:. DC02 con Server Core usó 1404 MiB de RAM y 8,27 GiB de disco. Ambas VM tenían 2 vCPU y 4096 MiB asignados. SRV-DC tenía además otros servicios, así que las cifras describen el consumo de cada equipo en la práctica. [Mediciones](../evidencies/01/2026-12-01-virtualbox-core-desktop.txt) · [Auditoría de red y DNS](01-auditoria.md)
 
 ## 5. Retorno, riesgos y limitaciones
 

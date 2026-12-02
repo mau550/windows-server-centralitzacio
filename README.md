@@ -2,7 +2,7 @@
 
 **ISO · 1.º ASIX · CIP FP Batoi · Laboratorio individual de Alcoi**
 
-El proyecto amplía el laboratorio `iso29.lan` para centralizar identidades, permisos, directivas y recuperación de una empresa ficticia con cinco departamentos.
+La práctica parte de `iso29.lan`, un dominio que ya estaba en marcha. Se añadió un segundo controlador, se probaron los permisos de los departamentos y se recuperó un archivo desde una copia aislada.
 
 | Entrega | Documentos principales | Evidencias |
 |---|---|---|
@@ -16,8 +16,6 @@ El proyecto amplía el laboratorio `iso29.lan` para centralizar identidades, per
 - [Fichas técnicas y fuentes](tecnologias/README.md)
 - [Scripts PowerShell y orden de ejecución](scripts/powershell/README.md)
 
-**Estados.** Histórico indica una prueba fechada del laboratorio de partida. Ejecutado indica una prueba nueva respaldada por su resultado. Simulado indica una interrupción deliberada en VMs, con medición real. Pendiente identifica pruebas sin resultado. N/C requiere justificar la limitación y acordar la alternativa con el profesorado.
-
-Las evidencias de la actividad anterior se atribuyen a ese laboratorio. La demostración y la defensa exigidas en clase son individuales.
+Las pruebas del laboratorio anterior se marcan como **históricas**. Las nuevas incluyen su resultado y el enlace a la evidencia. La parada simulada de un controlador se midió en VirtualBox. La defensa en clase es individual.
 
 **Evidencias publicadas.** Los identificadores de la cuenta administrativa y del cliente Debian se han seudonimizado.

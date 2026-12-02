@@ -1,14 +1,14 @@
 # Entrega 1 · Diseño del dominio
 
-## 1. Necesidad y resultado esperado
+## 1. Qué se conserva de la red
 
 Conservar la LAN asignada y separar identidades, equipos, recursos y administración para los cinco departamentos de Alcoi.
 
-## 2. Tecnología, requisitos y alternativas
+## 2. Dominio, grupos y unidades organizativas
 
 Un bosque y un dominio reducen el coste operativo de una sola sede. Se mantiene `iso29.lan` y NetBIOS `ISO29` para evitar una migración. En una infraestructura nueva se elegiría un subdominio de un nombre DNS registrado por la empresa. Se utiliza AGDLP para archivos: cuentas → grupos globales departamentales → grupos locales de dominio por recurso → permisos. Las OU son límites de administración y vinculación de directivas.
 
-## 3. Estado anterior, decisiones y configuración
+## 3. Direcciones y estructura de la sede
 
 | Activo | IP /24 | Papel |
 |---|---|---|
@@ -20,11 +20,11 @@ Un bosque y un dominio reducen el coste operativo de una sola sede. Se mantiene 
 | DC02 | 192.168.29.22 | Reserva propuesta, AD DS, DNS y GC. |
 | CLI-WIN11-02 | 192.168.29.23 | Reserva propuesta, segundo cliente y piloto. |
 
-Las dos reservas nuevas quedan fuera del rango DHCP documentado. Antes de asignarlas se contrasta el inventario, las reservas y concesiones del router y la tabla ARP. La falta de respuesta a ping no acredita una IP libre. Los clientes usan .13 y .22 tras la replicación. Al integrar DC02 usa .13 para DNS. Con ambos DC sanos cada uno usa el DNS de su compañero como preferente y el propio como alternativo. `Default-First-Site-Name` representa la sede Alcoi. Se deja prevista la asociación del prefijo de la LAN al sitio sin inventar enlaces WAN.
+Las dos reservas nuevas quedan fuera del rango DHCP documentado. Antes de asignarlas se contrasta el inventario, las reservas y concesiones del router y la tabla ARP. La falta de respuesta a ping no acredita una IP libre. Los clientes usan .13 y .22 tras la replicación. Al integrar DC02 usa .13 para DNS. Con ambos DC sanos cada uno usa el DNS de su compañero como preferente y el propio como alternativo. `Default-First-Site-Name` representa la sede Alcoi. El diseño prevé asociar el prefijo de la LAN al sitio de Alcoi. La empresa tiene una sola sede.
 
 `Empresa/Departamentos` contiene `Direccion`, `Administracion`, `Comercial`, `Produccion` y `SAT`. Se crea SAT en paralelo al antiguo contenedor `Informatica` hasta revisar sus miembros, permisos y dependencias. Se conservan `Empresa/Equipos`, `Empresa/Grupos` y `Empresa/Administradores`. Se crea `Empresa/Equipos/Piloto` y se mantienen los DC en `Domain Controllers`. Grupos previstos: `GG-Comercial`, `DL-SMB-Comercial-RW`, `DL-SMB-Comercial-RO` y equivalentes por departamento. Cuentas ficticias por inicial y apellido, con `sAMAccountName` de hasta 20 caracteres y UPN con sufijo del dominio.
 
-## 4. Pruebas, evidencias y conclusiones
+## 4. Cómo se comprueban los permisos
 
 Validar con `Get-ADOrganizationalUnit`, `Get-ADGroupMember`, `Get-ADComputer`, resolución SRV y comprobación de grupo efectivo. Un usuario de Comercial debe escribir en su recurso y recibir acceso denegado en Dirección. Los resultados nuevos figuran en [E02](../evidencies/02/README.md) y [E03](../evidencies/03/README.md). El [diagrama](../diagramas/topologia.md) muestra las dependencias.
 
